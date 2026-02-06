@@ -5,7 +5,7 @@ import TopWorst from "../dashboardComponents/layout/topWorst";
 function Dashboard() {
   return (
     <>
-      <div className="flex flex-col gap-4 mt-5">
+      <div className="flex flex-col gap-4 my-5 ">
         <Statistiques></Statistiques>
         <GraphiquesDashboard></GraphiquesDashboard>
         <TopWorst></TopWorst>

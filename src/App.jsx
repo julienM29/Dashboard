@@ -46,11 +46,11 @@ const isAuthPage =
         <InscriptionForm setSelected={setSelected} />
       )
     ) : (
-      <div className="w-full min-h-screen p-[16px]">
+      <div className="w-full min-h-screen pr-[22px] pl-[16px]">
         <Menu selected={selected} setSelected={setSelected} />
 
-        <div className="ml-[18%] min-h-screen pr-6 flex flex-col gap-4">
-          <ParamBar page={selected} />
+        <div className="ml-[18%] min-h-screen flex flex-col gap-4">
+          <ParamBar page={selected} setSelected={setSelected}/>
           {renderContent()}
         </div>
       </div>

@@ -28,7 +28,7 @@ function MessagesComponent({ conversationsData }) {
       onChange={(e) => setSearch(e.target.value)}
       sx={{
         "& .MuiOutlinedInput-root": {
-          borderRadius: "1rem",
+          borderRadius: "0.6rem",
           backgroundColor: "#ffffff",
         },
       }}
@@ -157,7 +157,7 @@ function MessagesComponent({ conversationsData }) {
         fullWidth
         sx={{
           "& .MuiOutlinedInput-root": {
-            borderRadius: "1rem",
+            borderRadius: "0.6rem",
             backgroundColor: "#f9fafb",
           },
         }}

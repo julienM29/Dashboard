@@ -78,7 +78,7 @@ function ConnexionForm({ setSelected }) {
           </div>
         </div>
       </div>
-      <Card elevation={3} sx={{ borderRadius: 3, width: "100%", maxWidth: 400, height: 450, 
+      <Card elevation={3} sx={{ borderRadius: 3, width: "100%", maxWidth: 400, height: 460, 
        p: 3, position: "relative", overflow: "visible", mt: "5vh", zIndex: 10, display: "flex", flexDirection: "column", }} >
       {/* Header flottant */}
       <Box
@@ -89,7 +89,7 @@ function ConnexionForm({ setSelected }) {
           right: 24,
           height: 96,
           borderRadius: 3,
-          backgroundImage: "linear-gradient(135deg, #5bb2f8, #1e88e5)",
+          backgroundImage: "linear-gradient( #5bb2f8, #1e88e5)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -180,11 +180,11 @@ function ConnexionForm({ setSelected }) {
               borderRadius: 2,
               textTransform: "none",
               fontWeight: 600,
-              backgroundImage: "linear-gradient(135deg, #5bb2f8, #1e88e5)",
+              backgroundImage: "linear-gradient(  #5bb2f8, #1e88e5)",
               boxShadow: "0 8px 16px rgba(30,136,229,0.35)",
               "&:hover": {
                 backgroundImage:
-                  "linear-gradient(135deg, #42a5f5, #1e88e5)",
+                  "linear-gradient( #42a5f5, #1e88e5)",
                 boxShadow: "0 12px 20px rgba(30,136,229,0.45)",
               },
             }}

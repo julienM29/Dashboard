@@ -3,13 +3,13 @@ import { TextField } from "@mui/material";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import SettingsIcon from "@mui/icons-material/Settings";
 import NotificationsIcon from "@mui/icons-material/Notifications";
-function ParamBar({page}) {
+function ParamBar({page, setSelected}) {
   return (
     <>
-      <div className="w-full flex justify-between items-center my-4">
+      <div className="w-full flex justify-between items-center my-4 mt-8">
         <div className="flex flex-col">
           <div className="flex gap-2 text-gray-500 items-center">
-            <a href="#" className="flex items-center">
+            <a href="#" className="flex items-center" onClick={()=>{setSelected('Home')}}>
               <HomeIcon
                 style={{ width: "15px" }}
                 className="transform transition duration-200 hover:scale-110"
@@ -37,7 +37,7 @@ function ParamBar({page}) {
           />
 
           {/* Icons */}
-          <a href="#" className="flex items-center">
+          <a href="#" className="flex items-center" onClick={()=>{setSelected('Profil')}}>
             <AccountCircleIcon
               sx={{ fontSize: 23 }}
               className="transform transition duration-200 hover:scale-110"

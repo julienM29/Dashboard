@@ -14,7 +14,7 @@ function Menu({selected, setSelected}) {
 
   return (
     <>
-      <div  className="fixed w-[16%] h-[calc(100vh-32px)] flex flex-col gap-2 items-center bg-[linear-gradient(195deg,#42424a,#191919)] rounded-xl px-4 py-1 ">
+      <div  className="fixed w-[16%] h-[calc(100vh-32px)] flex flex-col gap-2 items-center bg-[linear-gradient(195deg,#42424a,#191919)] rounded-xl px-4 py-1  mt-[16px]">
         <div className="w-full flex gap-2 items-center justify-center py-5">
           <GridViewIcon className="h-5 w-5 text-white " style={{width: '30px'}}></GridViewIcon>
           <h2 className="text-white font-bold">Dashboard Admin</h2>
