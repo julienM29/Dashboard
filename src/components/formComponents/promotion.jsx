@@ -19,12 +19,12 @@ const handleChange = (e) => {
         label="Définir une promotion"
       />
           <TextField
-      label="Tarif promotion "
+      label="Promotion "
       type="number"
       value={prix}
       onChange={(e) => handleChange(e)}
+      size="small"
       sx={{
-        width: 200,
         "& input[type=number]": {
           MozAppearance: "textfield", // Firefox
         },

@@ -40,8 +40,7 @@ function GraphiqCard({ Graphiq, bgColor1, bgColor2, titreCard, description, mise
     <Graphiq bgColor1={bgColor1} bgColor2={bgColor2} />
   </Box>
 
-  {/* Contenu de la card */}
-  <CardContent sx={{ pt: "180px" /* espace pour le graphique */ }}>
+  <CardContent sx={{ pt: "180px" }}>
     <Typography variant="h6" sx={{ fontWeight: "bold" }}>
        {titreCard}
     </Typography>

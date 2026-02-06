@@ -1,9 +1,9 @@
 
-function ButtonNav({ Icone, name, isSelected, setSelected }) {
+function ButtonNav({ Icone, name , isSelected, setSelected }) {
   return (
     <button
       onClick={() => setSelected(name)}
-      className={`px-[10px] py-2 text-white rounded w-full flex gap-4 items-center my-[0.09375rem] mx-[1rem]  cursor-pointer ${
+      className={`px-[10px] py-3 text-white rounded w-full flex gap-4 items-center my-[0.09375rem] mx-[1rem]  cursor-pointer ${
         isSelected ? "bg-blue-400" : "hover:bg-gray-400/30"
       }`}
     >

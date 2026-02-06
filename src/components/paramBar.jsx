@@ -3,10 +3,10 @@ import { TextField } from "@mui/material";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import SettingsIcon from "@mui/icons-material/Settings";
 import NotificationsIcon from "@mui/icons-material/Notifications";
-function ParamBar() {
+function ParamBar({page}) {
   return (
     <>
-      <div className="w-full flex justify-between items-center mt-4">
+      <div className="w-full flex justify-between items-center my-4">
         <div className="flex flex-col">
           <div className="flex gap-2 text-gray-500 items-center">
             <a href="#" className="flex items-center">
@@ -19,7 +19,7 @@ function ParamBar() {
             <span> / </span>
             <p className="text-[14px]">Dashboard</p>
           </div>
-          <p className="font-bold text-slate-700 text-md">Dashboard</p>
+          <h2 className="font-bold text-slate-700 text-md">{page}</h2>
         </div>
         <div className="flex gap-4 items-center h-[36px] px-2 text-gray-500">
           {/* Search Field */}

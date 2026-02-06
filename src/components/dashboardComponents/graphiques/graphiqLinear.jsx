@@ -74,7 +74,6 @@ const options = {
 };
 
 function GraphiqLinear({ bgColor1 , bgColor2  }) {
-  console.log('bg color 1 LINEAR', bgColor1)
   return (
     <div
       style={{

@@ -1,0 +1,7 @@
+html {
+  overflow-y: scroll;
+}
+.css-trm6af-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input.MuiSelect-select {
+  overflow: visible; /* ou auto */
+  white-space: normal;
+}
