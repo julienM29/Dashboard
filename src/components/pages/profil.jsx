@@ -3,6 +3,7 @@ import ApplicationComponent from "../profilComponents/applicationComponent";
 import ParamBarProfilComponent from "../profilComponents/paramBarProfilComponent";
 import MessagesComponent from "../profilComponents/messagesComponent";
 import { conversationsData } from "../../data/conversationData/conversationData";
+import SettingsComponent from "../profilComponents/settingsComponent";
 function Profil() {
   const [selected, setSelected] = React.useState("Home");
 
@@ -12,19 +13,19 @@ const renderContent = () => {
         return <ApplicationComponent setSelected={setSelected} />;
         case "Messages":
         return <MessagesComponent conversationsData={conversationsData} />;
-        // case "Settings":
-        // return <ApplicationComponent />;
+        case "Settings":
+        return <SettingsComponent />;
     }
   };
   return (
-    <div className="w-full min-h-screen bg-gray-100">
+    <div className="w-full min-h-screen ">
 
       {/* IMAGE / COVER */}
       <div className="h-[45vh] w-full bg-[url('/src/assets/images/sign_up.jpg')] bg-cover bg-center rounded-2xl shadow-lg" />
 
       {/* CONTENT */}
-      <div className="flex justify-center px-4 -mt-30">
-        <div className="w-11/12 bg-white border border-gray-200 rounded-2xl shadow-md p-6 flex flex-col gap-6">
+      <div className="flex justify-center px-4 -mt-3 mb-6">
+        <div className="w-11/12  bg-white border border-gray-200 rounded-2xl shadow-md p-6 flex flex-col gap-6">
           <ParamBarProfilComponent
             selected={selected}
             setSelected={setSelected}

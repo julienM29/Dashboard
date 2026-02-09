@@ -1,5 +1,11 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 .css-trm6af-MuiNativeSelect-root-MuiSelect-select-MuiInputBase-input-MuiOutlinedInput-input.MuiSelect-select {
   overflow: visible; /* ou auto */
   white-space: normal;
+}
+/* Transition globale pour tous les éléments */
+* {
+  transition: background-color 0.4s ease, color 0.3s ease, border-color 0.3s ease;
 }

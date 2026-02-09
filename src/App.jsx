@@ -10,8 +10,10 @@ import ConnexionForm from "./components/pages/connexionForm";
 import InscriptionForm from "./components/pages/inscriptionForm";
 import GestionCommande from "./components/pages/commande";
 import Profil from "./components/pages/profil";
+import { useDarkMode } from "./darkModeContext";
 function App() {
   const [selected, setSelected] = useState("Accueil");
+  const { darkMode, setDarkMode } = useDarkMode();
 
   const renderContent = () => {
     switch (selected) {
@@ -35,8 +37,7 @@ function App() {
         return <Dashboard />;
     }
   };
-const isAuthPage =
-  selected === "Connexion" || selected === "Inscription";
+const isAuthPage = selected === "Connexion" || selected === "Inscription";
   return (
     <>
       {isAuthPage ? (
@@ -46,8 +47,10 @@ const isAuthPage =
         <InscriptionForm setSelected={setSelected} />
       )
     ) : (
-      <div className="w-full min-h-screen pr-[22px] pl-[16px]">
-        <Menu selected={selected} setSelected={setSelected} />
+<div
+  key={darkMode ? "dark" : "light"}
+  className="w-full min-h-screen pr-5.5 pl-4 "
+>        <Menu selected={selected} setSelected={setSelected} />
 
         <div className="ml-[18%] min-h-screen flex flex-col gap-4">
           <ParamBar page={selected} setSelected={setSelected}/>
