@@ -20,7 +20,6 @@ function ModaleImage({ file, index }) {
 
   return (
     <div>
-      {/* Ici tu appelles handleOpen au clic sur l'image */}
       <img
         key={index}
         src={URL.createObjectURL(file)}
@@ -47,6 +46,7 @@ function ModaleImage({ file, index }) {
         </IconButton>
         <DialogContent
         className="cursor-pointer"
+        sx={{ p: 1 }}
           style={{
             display: "flex ",
             justifyContent: "center",

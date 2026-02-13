@@ -4,10 +4,9 @@ import DataGridComponent from "../dataGridComponents/dataGridComponent";
 import EditProductModal from "../formComponents/modal/editProductModal";
 import { useState } from "react";
 
-function GestionProduit() {
+function GestionProduit({darkMode}) {
   const [search, setSearch] = React.useState("");
   const [rows, setRows] = React.useState(productRows);
-
   // État modale (juste open)
   const [openEditProduct, setOpenEditProduct] = React.useState(false);
 
@@ -134,6 +133,7 @@ const [form, setForm]=  useState({
   return (
     <>
       <DataGridComponent
+      darkMode={darkMode}
         rows={rows}
         columns={productColumns}
         search={search}

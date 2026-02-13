@@ -7,7 +7,7 @@ function ApplicationMessagesComponent({ conversationsData , setSelected }) {
 
 
   return (
-   <div className="bg-white rounded-xl shadow-sm p-6 flex flex-col gap-4">
+   <div className="dark:bg-neutral-300 bg-white rounded-xl shadow-sm p-6 flex flex-col gap-4">
     <h4 className="font-bold text-gray-800">Conversations</h4>
 
     <div className="space-y-4">

@@ -1,7 +1,7 @@
 import TrendingDownIcon from '@mui/icons-material/TrendingDown';
 import PeopleIcon from '@mui/icons-material/People';
 import WorkIcon from '@mui/icons-material/Work';
-import { Weekend, Leaderboard, Store, PersonAdd } from "@mui/icons-material";
+import { Store } from "@mui/icons-material";
 import StatisticsCard from "../Stat/statisticCard";
 
 function Statistiques() {
@@ -10,7 +10,7 @@ function Statistiques() {
     <>
      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatisticsCard
-            color="dark"
+            color="primary"
             Icone={TrendingDownIcon}
             title="Vente ce mois-ci"
             count={281}
@@ -22,7 +22,7 @@ function Statistiques() {
             }}
           />
           <StatisticsCard
-            color="primary"
+            color="info"
             Icone={PeopleIcon}
             title="Utilisateurs"
             count={281}
@@ -34,7 +34,7 @@ function Statistiques() {
             }}
           />
           <StatisticsCard
-            color="secondary"
+            color="warning"
             Icone={Store}
             title="Produit le plus vendu"
             count={281}

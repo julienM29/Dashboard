@@ -12,7 +12,7 @@ const gridStyle = {
   '@media (min-width:600px)': { gridColumn: 'span 6' }, // tablette
   '@media (min-width:900px)': { gridColumn: 'span 4' },  // desktop
 };
-function Price({ handleChangeData, formData }) {
+function Price({ handleChangeData, formData, darkMode }) {
   const [promotionError, setPromotionError] = useState("");
   const hasPromotion = formData.promotion !== null;
 
@@ -48,21 +48,31 @@ function Price({ handleChangeData, formData }) {
 
       {/* Toggle promotion */}
       <FormControlLabel
-        control={
-          <Checkbox
-            checked={hasPromotion}
-            onChange={(e) =>
-              handleChangeData({
-                target: {
-                  name: "promotion",
-                  value: e.target.checked ? "" : null,
-                },
-              })
-            }
-          />
-        }
-        label="Définir une promotion"
-      />
+  control={
+    <Checkbox
+      checked={hasPromotion}
+      onChange={(e) =>
+        handleChangeData({
+          target: {
+            name: "promotion",
+            value: e.target.checked ? "" : null,
+          },
+        })
+      }
+      sx={{
+        color: darkMode ? "grey.400" : "inherit", // unchecked
+        "&.Mui-checked": {
+          color: darkMode ? "grey.100" : "inherit", // checked
+        },
+      }}
+    />
+  }
+  label="Définir une promotion"
+  sx={{
+    color: darkMode ? "grey.100" : "inherit", // texte du label
+  }}
+/>
+
 
       <Grid container spacing={2} className="items-center">
         <Grid sx={{gridStyle}}>
@@ -74,7 +84,34 @@ function Price({ handleChangeData, formData }) {
             onChange={handlePrixChange}
             size="small"
             fullWidth
-            sx={numberFieldStyle}
+            slotProps={{
+              input: {
+                className:
+                  "bg-gray-200 dark:bg-gray-600 text-gray-900 dark:text-gray-100  ",
+              },
+              inputLabel: {
+                className: "dark:text-gray-300",
+              },
+            }}
+            sx={{
+              numberFieldStyle,
+              "& .MuiOutlinedInput-root": {
+                color: "inherit", // texte et border héritent de currentColor
+                "& fieldset": {
+                  borderColor: "currentColor",
+                },
+                "&:hover fieldset": {
+                  borderColor: "#1976d2",
+                  borderWidth: "2px",
+                },
+                "&.Mui-focused fieldset": {
+                  borderColor: "#1976d2",
+                },
+              },
+              "& .MuiInputLabel-root": {
+                color: "inherit",
+              },
+            }}
           />
         </Grid>
         <Grid sx={{gridStyle}}>
@@ -89,12 +126,39 @@ function Price({ handleChangeData, formData }) {
             disabled={!hasPromotion}
             error={Boolean(promotionError)}
             helperText={promotionError}
-            sx={numberFieldStyle}
+            slotProps={{
+              input: {
+                className:
+                  "bg-gray-200 dark:bg-gray-600 text-gray-900 dark:text-gray-100  ",
+              },
+              inputLabel: {
+                className: "dark:text-gray-300",
+              },
+            }}
+            sx={{
+              numberFieldStyle,
+              "& .MuiOutlinedInput-root": {
+                color: "inherit", // texte et border héritent de currentColor
+                "& fieldset": {
+                  borderColor: "currentColor",
+                },
+                "&:hover fieldset": {
+                  borderColor: "#1976d2",
+                  borderWidth: "2px",
+                },
+                "&.Mui-focused fieldset": {
+                  borderColor: "#1976d2",
+                },
+              },
+              "& .MuiInputLabel-root": {
+                color: "inherit",
+              },
+            }}
           />
         </Grid>
         <Grid sx={{gridStyle}}>
           {hasPromotion && formData.promotion && (
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="caption" color="text.secondary dark:text-inherit">
               Prix après promotion :{" "}
               <strong>
                 {(

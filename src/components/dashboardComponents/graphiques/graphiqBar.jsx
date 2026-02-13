@@ -58,16 +58,16 @@ const options = {
   },
 };
 
-function GraphiqBar({bgColor1, bgColor2}) {
+function GraphiqBar({bgColor, heightValue }) {
 
   return (
     <div
       style={{
         borderRadius: 12,
-        background: `linear-gradient(60deg, ${bgColor1}, ${bgColor2})`,
+        background: bgColor,
         padding: 16,
         boxShadow: "0 4px 20px rgba(0,0,0,0.14)",
-        height: 200,
+        height: heightValue? heightValue:  200,
       }}
     >
       <Bar data={data} options={options} />

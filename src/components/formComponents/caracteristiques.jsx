@@ -7,6 +7,8 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+import CaracteristiquesCheckbox from "./utils/checkboxCaracteristiques";
+import CaracteristiquesSelect from "./utils/selectCaracteristiques";
 
 const mois = [
   "Janvier",
@@ -26,13 +28,16 @@ const exposition = ["Soleil", "Mi-ombre", "Ombre"];
 const arrosage = ["Faible", "Modéré", "Régulier"];
 const emplacement = ["Pleine Terre", "Jardinière", "Pot"];
 const gridStyle = {
-  gridColumn: 'span 12', // mobile full width
-  '@media (min-width:600px)': { gridColumn: 'span 6' }, // tablette
-  '@media (min-width:900px)': { gridColumn: 'span 4' },  // desktop
+  gridColumn: "span 12", // mobile full width
+  "@media (min-width:600px)": { gridColumn: "span 6" }, // tablette
+  "@media (min-width:900px)": { gridColumn: "span 4" }, // desktop
 };
-function Caracteristiques({ handleChangeData, formData }) {
+function Caracteristiques({ handleChangeData, formData, darkMode }) {
   const selectWidth = 220; // tu peux ajuster ici la largeur
-
+  const hasMellifere = formData.mellifere !== null;
+  const hasParfum = formData.parfum !== null;
+  const hasFeuillage = formData.feuillage !== null;
+  const hasPersistant = formData.persistant !== null;
   return (
     <div className="flex flex-col gap-6">
       {/* Titre principal */}
@@ -46,32 +51,36 @@ function Caracteristiques({ handleChangeData, formData }) {
           Type de plante
         </Typography>
         <FormGroup row>
-          <FormControlLabel
-            control={<Checkbox color="success" />}
+          <CaracteristiquesCheckbox
             label="Persistant"
             name="persistant"
-            checked={formData.persistant}
+            isChecked={hasPersistant}
+            color="success"
+            darkMode={darkMode}
             onChange={handleChangeData}
           />
-          <FormControlLabel
-            control={<Checkbox color="secondary" />}
+          <CaracteristiquesCheckbox
             label="Feuillage décoratif"
             name="feuillage"
-            checked={formData.feuillage}
+            isChecked={hasFeuillage}
+            color="secondary"
+            darkMode={darkMode}
             onChange={handleChangeData}
           />
-          <FormControlLabel
-            control={<Checkbox color="warning" />}
+          <CaracteristiquesCheckbox
             label="Plante parfumée"
             name="parfum"
-            checked={formData.parfum}
+            isChecked={hasParfum}
+            color="warning"
+            darkMode={darkMode}
             onChange={handleChangeData}
           />
-          <FormControlLabel
-            control={<Checkbox color="success" />}
+          <CaracteristiquesCheckbox
             label="Mellifère"
             name="mellifere"
-            checked={formData.mellifere}
+            isChecked={hasMellifere}
+            color="success"
+            darkMode={darkMode}
             onChange={handleChangeData}
           />
         </FormGroup>
@@ -83,59 +92,38 @@ function Caracteristiques({ handleChangeData, formData }) {
           Conditions de culture
         </Typography>
         <Grid container spacing={2}>
-          <Grid sx={{gridStyle}}>
-            <TextField
-              select
-              size="small"
+          <Grid sx={{ gridStyle }}>
+            <CaracteristiquesSelect
               label="Exposition"
               name="exposition"
-              style={{ width: selectWidth }}
-              SelectProps={{ MenuProps: { disableScrollLock: true } }}
+              value={formData.exposition}
+              options={exposition}
+              width={selectWidth}
+              darkMode={darkMode}
               onChange={handleChangeData}
-              defaultValue=""
-            >
-              {exposition.map((name) => (
-                <MenuItem key={name} value={name}>
-                  {name}
-                </MenuItem>
-              ))}
-            </TextField>
+            />
           </Grid>
-          <Grid sx={{gridStyle}}>
-            <TextField
-              select
-              size="small"
+          <Grid sx={{ gridStyle }}>
+            <CaracteristiquesSelect
               label="Arrosage"
               name="arrosage"
-              style={{ width: selectWidth }}
-              SelectProps={{ MenuProps: { disableScrollLock: true } }}
+              value={formData.arrosage}
+              options={arrosage}
+              width={selectWidth}
+              darkMode={darkMode}
               onChange={handleChangeData}
-              defaultValue=""
-            >
-              {arrosage.map((name) => (
-                <MenuItem key={name} value={name}>
-                  {name}
-                </MenuItem>
-              ))}
-            </TextField>
+            />
           </Grid>
-          <Grid sx={{gridStyle}}>
-            <TextField
-              select
-              size="small"
+          <Grid sx={{ gridStyle }}>
+            <CaracteristiquesSelect
               label="Emplacement"
               name="emplacement"
-              style={{ width: selectWidth }}
-              SelectProps={{ MenuProps: { disableScrollLock: true } }}
+              value={formData.emplacement}
+              options={emplacement}
+              width={selectWidth}
+              darkMode={darkMode}
               onChange={handleChangeData}
-              defaultValue=""
-            >
-              {emplacement.map((name) => (
-                <MenuItem key={name} value={name}>
-                  {name}
-                </MenuItem>
-              ))}
-            </TextField>
+            />
           </Grid>
         </Grid>
       </div>
@@ -146,42 +134,30 @@ function Caracteristiques({ handleChangeData, formData }) {
           Floraison / Récolte des fruits
         </Typography>
         <Grid container spacing={2}>
-          <Grid sx={{gridStyle}}>
-            <TextField
-              select
-              label="Mois de floraison"
-              size="small"
+          <Grid sx={{ gridStyle }}>
+            <CaracteristiquesSelect
+              label="Floraison"
               name="floraison"
               value={formData.floraison}
-              style={{ width: selectWidth }}
-              SelectProps={{multiple: true, MenuProps: { disableScrollLock: true } }}
+              options={mois}
+              width={selectWidth}
+              darkMode={darkMode}
+              multiSelect
               onChange={handleChangeData}
-            >
-              {mois.map((m) => (
-                <MenuItem key={m} value={m}>
-                  {m}
-                </MenuItem>
-              ))}
-            </TextField>
+            />
           </Grid>
 
-          <Grid sx={{gridStyle}}>
-            <TextField
-              select
+          <Grid sx={{ gridStyle }}>
+            <CaracteristiquesSelect
               label="Mois de récolte"
-              size="small"
-              style={{ width: selectWidth }}
               name="recolte"
               value={formData.recolte}
-              SelectProps={{multiple: true, MenuProps: { disableScrollLock: true } }}
+              options={mois}
+              width={selectWidth}
+              darkMode={darkMode}
+              multiSelect
               onChange={handleChangeData}
-            >
-              {mois.map((m) => (
-                <MenuItem key={m} value={m}>
-                  {m}
-                </MenuItem>
-              ))}
-            </TextField>
+            />
           </Grid>
         </Grid>
       </div>

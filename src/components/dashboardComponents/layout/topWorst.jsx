@@ -4,6 +4,7 @@ import {
   topProducts,
   worstProducts,
 } from "../../../data/topWorst/dataTopWorst";
+import { useDarkMode } from "../../../darkModeContext";
 
 const mapProductsToItems = (products) =>
   products.map((p) => ({
@@ -23,29 +24,52 @@ const mapProductsToItems = (products) =>
     ),
   }));
 export default function TopWorstCard() {
+  const { darkMode } = useDarkMode();
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-2">
-      <Card className="col-span-1 " sx={{ borderRadius: 2 }}>
+      <Card
+        className="col-span-1 "
+        sx={{
+          borderRadius: 2,
+          bgcolor: darkMode ? "grey.800" : "common.white",
+        }}
+      >
         <CardContent className="flex gap-8">
           <RankingColumn
+            darkMode={darkMode}
             title="Produits les plus vendus"
             items={mapProductsToItems(topProducts)}
             color="success"
           />
         </CardContent>
       </Card>
-      <Card className="col-span-1  " sx={{ borderRadius: 2 }}>
+      <Card
+        className="col-span-1  "
+        sx={{
+          borderRadius: 2,
+          bgcolor: darkMode ? "grey.800" : "common.white",
+        }}
+      >
         <CardContent className="flex gap-8">
           <RankingColumn
+            darkMode={darkMode}
             title="Produits les moins performants"
             items={mapProductsToItems(worstProducts)}
             color="error"
           />
         </CardContent>
       </Card>
-      <Card className="col-span-1  " sx={{ borderRadius: 2 }}>
+      <Card
+        className="col-span-1  "
+        sx={{
+          borderRadius: 2,
+          bgcolor: darkMode ? "grey.800" : "common.white",
+        }}
+      >
         <CardContent className="flex gap-8">
           <RankingColumn
+            darkMode={darkMode}
             title="Produits les plus consultés"
             items={mapProductsToItems(worstProducts)}
             color="normal"

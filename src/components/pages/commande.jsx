@@ -4,7 +4,7 @@ import DataGridComponent from "../dataGridComponents/dataGridComponent";
 import ArchiveOutlinedIcon from "@mui/icons-material/ArchiveOutlined";
 import InboxOutlinedIcon from "@mui/icons-material/InboxOutlined";
 
-function GestionCommande() {
+function GestionCommande({darkMode}) {
   const [search, setSearch] = React.useState("");
   const [rows, setRows] = React.useState(commandesRows);
   const [searchArchived, setSearchArchived] = React.useState(false);
@@ -125,6 +125,7 @@ function GestionCommande() {
   }, [searchArchived]);
   return (
     <DataGridComponent
+    darkMode={darkMode}
       rows={rows}
       columns={commandeColumns}
       search={search}

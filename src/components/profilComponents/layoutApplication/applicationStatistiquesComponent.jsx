@@ -7,7 +7,7 @@ function ApplicationStatistiquesComponent({commande, produitsRupture, utilisateu
 
 
   return (
-   <div className="bg-white rounded-xl shadow-sm p-6 flex flex-col gap-6">
+   <div className="dark:bg-neutral-300 bg-white rounded-xl shadow-sm p-6 flex flex-col gap-6">
     <div>
       <h4 className="font-bold text-gray-800 mb-3">Statistiques clés</h4>
       <ul className="space-y-2 text-sm text-gray-600">

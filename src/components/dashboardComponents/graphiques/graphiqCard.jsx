@@ -10,8 +10,24 @@ import {
 import { Line } from "react-chartjs-2";
 import { Chart as ChartJS } from "chart.js/auto";
 import ScheduleIcon from "@mui/icons-material/Schedule";
+import { useDarkMode } from "../../../darkModeContext";
 
-function GraphiqCard({ Graphiq, bgColor1, bgColor2, titreCard, description, miseAJour }) {
+function GraphiqCard({ Graphiq,bgColor , titreCard, description, miseAJour }) {
+    const { darkMode, setDarkMode } = useDarkMode();
+    const bgColorMap = {
+  light: {
+    // Couleurs pour le mode clair
+    ventes: "linear-gradient(195deg, #3f9643, #5aaf5e)",      // Ventes mensuelles
+    users: "linear-gradient(195deg, #0288d1, #4fc3f7)",      // Nb utilisateurs / visites
+    topProduct: "linear-gradient(195deg, #ed6c02, #ffb74d)",// Produit le plus vendu / Total
+  },
+  dark: {
+    // Couleurs pour le mode sombre
+    ventes: "linear-gradient(195deg, #43a047, #81c784)",      // Ventes mensuelles
+    users: "linear-gradient(195deg, #26c6da, #80deea)",      // Nb utilisateurs / visites
+    topProduct: "linear-gradient(195deg, #ffa726, #ffcc80)",// Produit le plus vendu / Total
+  },
+};
   return (
     <>
       <Card
@@ -22,7 +38,8 @@ function GraphiqCard({ Graphiq, bgColor1, bgColor2, titreCard, description, mise
     width: "100%",
     px: 2,                 // padding horizontal
     position: "relative",  // parent relatif pour le graphique absolute
-    overflow: "visible",   // permet au graphique de dépasser
+    overflow: "visible",// permet au graphique de dépasser
+    bgcolor:  darkMode ?"grey.800" : "common.white",   
   }}
 >
   {/* Graphique flottant */}
@@ -37,22 +54,22 @@ function GraphiqCard({ Graphiq, bgColor1, bgColor2, titreCard, description, mise
       overflow: "hidden",
     }}
   >
-    <Graphiq bgColor1={bgColor1} bgColor2={bgColor2} />
+    <Graphiq bgColor={!darkMode?bgColorMap["light"][bgColor] : bgColorMap["dark"][bgColor] } />
   </Box>
 
   <CardContent sx={{ pt: "180px" }}>
-    <Typography variant="h6" sx={{ fontWeight: "bold" }}>
+    <Typography variant="h6" sx={{ fontWeight: "bold" }} className="text-gray-700 dark:text-gray-100">
        {titreCard}
     </Typography>
-    <Typography display="block" sx={{ mb: 1 }} variant="body2" className="text-gray-500">
+    <Typography display="block" sx={{ mb: 1 }} variant="body2" className="text-gray-500 dark:text-gray-300">
       {description}
     </Typography>
 
     <Divider />
 
     <Box display="flex" alignItems="center" mt={1}>
-      <ScheduleIcon fontSize="extraSmall" sx={{ mr: 0.4 }} className="text-gray-500" />
-      <Typography variant="body2" className="text-gray-500">
+      <ScheduleIcon fontSize="extraSmall" sx={{ mr: 0.4 }} className="text-gray-500 dark:text-gray-300" />
+      <Typography variant="body2" className="text-gray-500 dark:text-gray-200">
         {miseAJour}
       </Typography>
     </Box>

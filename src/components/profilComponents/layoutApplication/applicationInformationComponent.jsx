@@ -16,7 +16,7 @@ function ApplicationInformationComponent({
   const [openEditProfile, setOpenEditProfile] = useState(false);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm p-6 flex flex-col gap-4">
+    <div className="dark:bg-neutral-300 bg-white rounded-xl shadow-sm p-6 flex flex-col gap-4">
       <div className="flex justify-between items-center">
         <h4 className="font-bold text-gray-800">Informations du profil</h4>
         <button

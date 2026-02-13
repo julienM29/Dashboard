@@ -10,6 +10,7 @@ import InventoryIcon from '@mui/icons-material/Inventory';
 import FolderSharedIcon from '@mui/icons-material/FolderShared';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import GridViewIcon from '@mui/icons-material/GridView';
+import AnalyticsIcon from '@mui/icons-material/Analytics';
 function Menu({selected, setSelected}) {
 
   return (
@@ -32,7 +33,7 @@ function Menu({selected, setSelected}) {
     </h2>
   </div>
 
-  <div className="h-[1px] w-full bg-linear-to-r from-transparent via-white to-transparent dark:via-black"></div>
+  <div className="h-px w-full bg-linear-to-r from-transparent via-white to-transparent dark:via-black"></div>
 
   <div className="flex flex-col gap-1 items-center w-full">
     <ButtonNav
@@ -67,6 +68,13 @@ function Menu({selected, setSelected}) {
       Icone={ShoppingCartIcon}
       name={"Commandes"}
       isSelected={selected === "Commandes"}
+      setSelected={setSelected}
+      darkModeInverse
+    />
+    <ButtonNav
+      Icone={AnalyticsIcon}
+      name={"Statistiques"}
+      isSelected={selected === "Statistiques"}
       setSelected={setSelected}
       darkModeInverse
     />

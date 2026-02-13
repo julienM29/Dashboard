@@ -2,30 +2,29 @@ import GraphiqCard from "../graphiques/graphiqCard";
 import GraphiqLinear from "../graphiques/graphiqLinear";
 import GraphiqBar from "../graphiques/graphiqBar";
 function GraphiquesDashboard() {
+
+
   return (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
-          <GraphiqCard Graphiq={GraphiqBar} 
-            bgColor1="#66bb6a"
-            bgColor2="#43a047"
-            titreCard='Website Views'
-            description='Last Campaign Performance'
-            miseAJour='Campaign sent 2 days ago'
+          <GraphiqCard Graphiq={GraphiqBar}
+            bgColor="ventes" 
+            titreCard='Ventes '
+            description="Nombre de vente au cours de l'année"
+            miseAJour='Mis à jours il y a 2 jours'
             /> 
           <GraphiqCard
             Graphiq={GraphiqLinear}
-            bgColor1="#42a5f5"
-            bgColor2="#1e88e5"
-            titreCard='Website Views'
-            description='Last Campaign Performance'
-            miseAJour='Campaign sent 2 days ago'
+            bgColor="users"
+            titreCard="Utilisateurs"
+            description="Nombre d'utilisateurs cette année"
+            miseAJour='Mis à jours il y a 2 jours'
           />
           <GraphiqCard
             Graphiq={GraphiqLinear}
-            bgColor1="#212121"
-            bgColor2="#121212"
-            titreCard='Website Views'
-            description='Last Campaign Performance'
-            miseAJour='Campaign sent 2 days ago'
+            bgColor="topProduct"
+            titreCard='Top produit'
+            description='Nombre de vente du meilleur produit'
+            miseAJour='Mis à jours il y a 2 jours'
           />
         </div>
   );

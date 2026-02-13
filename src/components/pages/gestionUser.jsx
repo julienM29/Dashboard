@@ -1,7 +1,7 @@
 import * as React from "react";
 import { userRows} from "../../data/gestionUserComponents/gestionUserData";
 import DataGridComponent from "../dataGridComponents/dataGridComponent";
-function GestionUser() {
+function GestionUser({darkMode}) {
   const [search, setSearch] = React.useState("");
   const [rows, setRows] = React.useState(userRows);
 
@@ -49,7 +49,7 @@ function GestionUser() {
     setRows(filtered);
   }, [search]);
   return (
-    <DataGridComponent rows={rows} columns={userColumns} search={search} setSearch={setSearch} labelInput={"Rechercher un utilisateur"}></DataGridComponent>
+    <DataGridComponent darkMode={darkMode} rows={rows} columns={userColumns} search={search} setSearch={setSearch} labelInput={"Rechercher un utilisateur"}></DataGridComponent>
   );
 }
 

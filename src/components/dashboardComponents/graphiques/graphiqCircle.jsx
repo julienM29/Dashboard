@@ -1,40 +1,53 @@
+// GraphiqCircle.jsx
 import React from 'react';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Pie } from 'react-chartjs-2';
 
-// Enregistrement des éléments Chart.js
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-// Données statiques pour le graphique
-const data = {
-  labels: ['Rouge', 'Bleu', 'Jaune', 'Vert'],
-  datasets: [
-    {
-      label: 'Votes',
-      data: [12, 19, 30, 5], // valeurs factices
-      backgroundColor: [
-        'rgba(255, 99, 132, 0.5)',
-        'rgba(54, 162, 235, 0.5)',
-        'rgba(255, 206, 86, 0.5)',
-        'rgba(75, 192, 192, 0.5)',
-        'rgba(153, 102, 255, 0.5)',
-        'rgba(255, 159, 64, 0.5)',
-      ],
-      borderColor: [
-        'rgba(255, 99, 132, 1)',
-        'rgba(54, 162, 235, 1)',
-        'rgba(255, 206, 86, 1)',
-        'rgba(75, 192, 192, 1)',
-        'rgba(153, 102, 255, 1)',
-        'rgba(255, 159, 64, 1)',
-      ],
-      borderWidth: 1,
-    },
-  ],
-};
+export default function GraphiqCircle({ data, total }) {
+  const chartData = {
+    labels: data.map(p => p.name),
+    datasets: [
+      {
+        data: data.map(p => p.sold),
+        backgroundColor: [
+          '#34D399', // vert
+          '#3B82F6', // bleu
+          '#F59E0B', // orange
+          '#EF4444', // rouge
+          '#8B5CF6', // violet
+        ],
+        borderColor: '#ffffff',
+        borderWidth: 2,
+      },
+    ],
+  };
 
-// Composant Pie Chart prêt à utiliser
-function GraphiqCircle() {
-  return <Pie data={data} />;
+  const options = {
+    cutout: '70%', // Donut
+    plugins: {
+      legend: { display: false }, // On gère la légende à gauche
+      tooltip: {
+        callbacks: {
+          label: function (tooltipItem) {
+            const value = tooltipItem.raw;
+            const percentage = ((value / total) * 100).toFixed(1);
+            return `${value} ventes (${percentage}%)`;
+          },
+        },
+      },
+    },
+    maintainAspectRatio: false,
+  };
+
+  return (
+    <div className="relative w-72 h-72">
+      <Pie data={chartData} options={options} />
+      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+        <span className="text-gray-500">Total des ventes :</span>
+        <span className="text-xl font-bold">{total}</span>
+      </div>
+    </div>
+  );
 }
-export default GraphiqCircle;
