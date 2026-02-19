@@ -8,11 +8,11 @@ function Statistiques() {
 
   return (
     <>
-     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div className="grid  max-sm:grid-cols-1 grid-cols-2 lg:grid-cols-4 gap-4 max-md:gap-y-8">
           <StatisticsCard
             color="primary"
             Icone={TrendingDownIcon}
-            title="Vente ce mois-ci"
+            title="Ventes du mois"
             count={281}
             percentage={{
               color: "success",
@@ -36,7 +36,7 @@ function Statistiques() {
           <StatisticsCard
             color="warning"
             Icone={Store}
-            title="Produit le plus vendu"
+            title="Top produit"
             count={281}
             percentage={{
               color: "success",
@@ -48,7 +48,7 @@ function Statistiques() {
           <StatisticsCard
             color="success"
             Icone={WorkIcon}
-            title="Vente total de l'année"
+            title="Vente total annuel"
             count={281}
             percentage={{
               color: "success",

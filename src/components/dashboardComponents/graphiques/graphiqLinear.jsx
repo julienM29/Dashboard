@@ -73,7 +73,7 @@ const options = {
   },
 };
 
-function GraphiqLinear({bgColor, heightValue  }) {
+function GraphiqLinear({dataGraphique, optionsGraphique, bgColor, heightValue  }) {
   return (
     <div
       style={{
@@ -85,7 +85,7 @@ function GraphiqLinear({bgColor, heightValue  }) {
         height: heightValue? heightValue : 200,
       }}
     >
-      <Line data={data} options={options} />
+      <Line data={dataGraphique ? dataGraphique : data} options={optionsGraphique ? optionsGraphique : options} />
     </div>
   );
 }

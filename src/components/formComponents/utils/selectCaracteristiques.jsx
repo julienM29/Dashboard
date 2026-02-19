@@ -29,23 +29,11 @@ const DarkSelect = ({
               },
             }}
             sx={{
-              "& .MuiOutlinedInput-root": {
-                color: "inherit", // texte et border héritent de currentColor
-                "& fieldset": {
-                  borderColor: "currentColor",
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: 2,
+                  backgroundColor: darkMode ? "grey.300" : "#ffffff",
                 },
-                "&:hover fieldset": {
-                  borderColor: "#1976d2",
-                  borderWidth: "2px",
-                },
-                "&.Mui-focused fieldset": {
-                  borderColor: "#1976d2",
-                },
-              },
-              "& .MuiInputLabel-root": {
-                color: "inherit",
-              },
-            }}
+              }}
       SelectProps={{
         multiple: multiSelect,
         MenuProps: { disableScrollLock: true },

@@ -9,6 +9,7 @@ import {
 } from "@mui/material";
 import CaracteristiquesCheckbox from "./utils/checkboxCaracteristiques";
 import CaracteristiquesSelect from "./utils/selectCaracteristiques";
+import DarkSelect from "./utils/selectCaracteristiques";
 
 const mois = [
   "Janvier",
@@ -40,14 +41,9 @@ function Caracteristiques({ handleChangeData, formData, darkMode }) {
   const hasPersistant = formData.persistant !== null;
   return (
     <div className="flex flex-col gap-6">
-      {/* Titre principal */}
-      <Typography variant="h6" fontWeight="bold" gutterBottom>
-        Caractéristiques du produit
-      </Typography>
-
       {/* Type de plante */}
       <div>
-        <Typography variant="subtitle1" fontWeight="600" gutterBottom>
+        <Typography variant="h6" fontWeight="600"  sx={{color: darkMode ? "grey.300" : "grey.800"}} gutterBottom>
           Type de plante
         </Typography>
         <FormGroup row>
@@ -88,7 +84,7 @@ function Caracteristiques({ handleChangeData, formData, darkMode }) {
 
       {/* Conditions de culture */}
       <div>
-        <Typography variant="subtitle1" fontWeight="600" gutterBottom>
+        <Typography variant="h6" fontWeight="600"  sx={{color: darkMode ? "grey.300" : "grey.800"}} gutterBottom>
           Conditions de culture
         </Typography>
         <Grid container spacing={2}>
@@ -130,7 +126,7 @@ function Caracteristiques({ handleChangeData, formData, darkMode }) {
 
       {/* Calendriers */}
       <div>
-        <Typography variant="subtitle1" fontWeight="600" gutterBottom>
+        <Typography variant="h6" fontWeight="600"  sx={{color: darkMode ? "grey.300" : "grey.800"}} gutterBottom>
           Floraison / Récolte des fruits
         </Typography>
         <Grid container spacing={2}>
@@ -148,7 +144,7 @@ function Caracteristiques({ handleChangeData, formData, darkMode }) {
           </Grid>
 
           <Grid sx={{ gridStyle }}>
-            <CaracteristiquesSelect
+            <DarkSelect
               label="Mois de récolte"
               name="recolte"
               value={formData.recolte}

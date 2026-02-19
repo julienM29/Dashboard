@@ -1,49 +1,68 @@
 // DashboardAnalytics.jsx
 import React, { useState } from "react";
-import {
-  Card,
-  CardContent,
-  Typography,
-  Select,
-  MenuItem,
-  FormControl,
-  InputLabel,
-} from "@mui/material";
+import { Card, CardContent, Typography } from "@mui/material";
 import { Line, Bar } from "react-chartjs-2";
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend,
-} from "chart.js";
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  PointElement,
-  LineElement,
-  Title,
-  Tooltip,
-  Legend
-);
+import SpecifiqueSelect from "./layout/specifiqueSelect";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import TrendingDownIcon from "@mui/icons-material/TrendingDown";
+import GraphiqLinear from "../dashboardComponents/graphiques/graphiqLinear";
+import GraphiqBar from "../dashboardComponents/graphiques/graphiqBar";
+const bgColorMap = {
+  light: {
+    // Couleurs pour le mode clair
+    ventes: "linear-gradient(195deg, #3f9643, #5aaf5e)", // Ventes mensuelles
+    users: "linear-gradient(195deg, #0288d1, #4fc3f7)", // Nb utilisateurs / visites
+    topProduct: "linear-gradient(195deg, #ed6c02, #ffb74d)", // Produit le plus vendu / Total
+  },
+  dark: {
+    // Couleurs pour le mode sombre
+    ventes: "linear-gradient(195deg, #43a047, #81c784)", // Ventes mensuelles
+    users: "linear-gradient(195deg, #26c6da, #80deea)", // Nb utilisateurs / visites
+    topProduct: "linear-gradient(195deg, #ffa726, #ffcc80)", // Produit le plus vendu / Total
+  },
+};
+const kpisData = [
+  {
+    label: "Ventes cette année",
+    value: "25 000 ",
+    variation: 12,
+  },
+  {
+    label: "Revenus",
+    value: "12 500€",
+    variation: 8,
+  },
+  {
+    label: "Taux de conversion",
+    value: `5.4%`,
+    variation: -2,
+  },
+  {
+    label: "Taux d'abandon",
+    value: `12.4%`,
+    variation: -2,
+  },
+];
 
 const sampleProducts = [
   { id: 1, name: "Produit A" },
   { id: 2, name: "Produit B" },
   { id: 3, name: "Produit C" },
 ];
-
-const SpecifiquesAnalytics = () => {
-  const [selectedProduct, setSelectedProduct] = useState(sampleProducts[0].id);
+const sampleCategories = [
+  { id: 1, name: "Catégorie A" },
+  { id: 2, name: "Catégorie B" },
+  { id: 3, name: "Catégorie C" },
+];
+const SpecifiquesAnalytics = ({ darkMode }) => {
+  const [selectedProduct, setSelectedProduct] = useState("");
+  const [selectedCategorie, setSelectedCategorie] = useState("");
 
   const handleChangeProduct = (e) => {
     setSelectedProduct(e.target.value);
+  };
+  const handleChangeCategorie = (e) => {
+    setSelectedCategorie(e.target.value);
   };
 
   // Données fictives pour les graphiques
@@ -60,86 +79,80 @@ const SpecifiquesAnalytics = () => {
     ],
   };
 
-  const kpiData = {
-    conversionRate: "5.4%",
-    abandonmentRate: "12.3%",
-    revenue: "12 500€",
-    avgCartValue: "65€",
-  };
-
   return (
-    <div className="p-6 space-y-6">
+    <div className="flex flex-col gap-3">
       {/* Sélecteur de produit */}
-      <FormControl fullWidth>
-        <InputLabel id="product-select-label">Produit</InputLabel>
-        <Select
-          labelId="product-select-label"
-          value={selectedProduct}
+      <div className="flex gap-2">
+        <SpecifiqueSelect
+          label="Catégorie"
+          name="catégorie"
+          value={selectedCategorie}
+          options={sampleCategories}
+          width={300}
+          darkMode={darkMode}
+          onChange={handleChangeCategorie}
+        />
+        <SpecifiqueSelect
           label="Produit"
+          name="produit"
+          value={selectedProduct}
+          options={sampleProducts}
+          width={300}
+          darkMode={darkMode}
           onChange={handleChangeProduct}
-        >
-          {sampleProducts.map((p) => (
-            <MenuItem key={p.id} value={p.id}>
-              {p.name}
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
-
+        />
+      </div>
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="shadow-md">
-          <CardContent>
-            <Typography variant="h6">Taux de conversion</Typography>
-            <Typography variant="h4" className="text-blue-600">
-              {kpiData.conversionRate}
-            </Typography>
-          </CardContent>
-        </Card>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {kpisData.map((kpi) => (
+          <div
+            key={kpi.label}
+            className="bg-gray-200/50 dark:bg-neutral-300 border border-gray-100 dark:border-neutral-700 rounded-2xl p-5 flex flex-col gap-2"
+          >
+            <span className="text-sm text-gray-500">{kpi.label}</span>
 
-        <Card className="shadow-md">
-          <CardContent>
-            <Typography variant="h6">Taux d’abandon panier</Typography>
-            <Typography variant="h4" className="text-red-600">
-              {kpiData.abandonmentRate}
-            </Typography>
-          </CardContent>
-        </Card>
+            <div className="flex items-center justify-between">
+              <span className="text-2xl font-bold">{kpi.value}</span>
 
-        <Card className="shadow-md">
-          <CardContent>
-            <Typography variant="h6">Revenus</Typography>
-            <Typography variant="h4" className="text-green-600">
-              {kpiData.revenue}
-            </Typography>
-          </CardContent>
-        </Card>
-
-        <Card className="shadow-md">
-          <CardContent>
-            <Typography variant="h6">Panier moyen</Typography>
-            <Typography variant="h4" className="text-yellow-600">
-              {kpiData.avgCartValue}
-            </Typography>
-          </CardContent>
-        </Card>
+              <div
+                className={`flex items-center text-sm font-medium ${
+                  kpi.variation >= 0 ? "text-green-600" : "text-red-600"
+                }`}
+              >
+                {kpi.variation >= 0 ? (
+                  <TrendingUpIcon fontSize="small" />
+                ) : (
+                  <TrendingDownIcon fontSize="small" />
+                )}
+                {Math.abs(kpi.variation)}%
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* Graphiques */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="shadow-md p-4">
-          <Typography variant="h6" className="mb-4">
-            Ventes par mois
-          </Typography>
-          <Line data={salesData} options={{ responsive: true }} />
-        </Card>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div className="w-full  bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-6 flex flex-col gap-6">
+            <h2 className="text-xl font-semibold">Ventes par mois</h2>
+            <div className="w-full ">
+            <GraphiqLinear
+              dataGraphique={salesData}
+              options={{ responsive: true }}
+              bgColor={
+                darkMode
+                  ? bgColorMap["dark"]["ventes"]
+                  : bgColorMap["light"]["ventes"]
+              }
+              heightValue={300}
+            />
+            </div>
+        </div>
 
-        <Card className="shadow-md p-4">
-          <Typography variant="h6" className="mb-4">
-            Comparaison avec autres produits
-          </Typography>
-          <Bar
-            data={{
+        <div className="w-full  bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-6 flex flex-col gap-6">
+            <h2 className="text-xl font-semibold">Comparaison avec autres produits de la catégorie</h2>
+          <GraphiqBar
+            dataGraphique={{
               labels: ["Produit A", "Produit B", "Produit C"],
               datasets: [
                 {
@@ -150,8 +163,14 @@ const SpecifiquesAnalytics = () => {
               ],
             }}
             options={{ responsive: true }}
+            bgColor={
+              darkMode
+                ? bgColorMap["dark"]["users"]
+                : bgColorMap["light"]["users"]
+            }
+            heightValue={300}
           />
-        </Card>
+        </div>
       </div>
     </div>
   );

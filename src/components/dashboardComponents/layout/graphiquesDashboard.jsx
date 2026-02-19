@@ -5,7 +5,7 @@ function GraphiquesDashboard() {
 
 
   return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+        <div className="grid grid-cols-1  lg:grid-cols-2 xl:grid-cols-3 max-md:justify-items-center max-md:gap-y-12 gap-4 mt-10">
           <GraphiqCard Graphiq={GraphiqBar}
             bgColor="ventes" 
             titreCard='Ventes '

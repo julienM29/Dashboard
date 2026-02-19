@@ -58,7 +58,7 @@ const options = {
   },
 };
 
-function GraphiqBar({bgColor, heightValue }) {
+function GraphiqBar({dataGraphique , optionsGraphique ,  bgColor, heightValue }) {
 
   return (
     <div
@@ -70,7 +70,7 @@ function GraphiqBar({bgColor, heightValue }) {
         height: heightValue? heightValue:  200,
       }}
     >
-      <Bar data={data} options={options} />
+      <Bar data={dataGraphique ? dataGraphique : data} options={optionsGraphique ? optionsGraphique : options} />
     </div>
   );
 }

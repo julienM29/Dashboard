@@ -27,12 +27,17 @@ export default function TopWorstCard() {
   const { darkMode } = useDarkMode();
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-2">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-md:justify-items-center gap-4 mt-2">
       <Card
         className="col-span-1 "
         sx={{
           borderRadius: 2,
           bgcolor: darkMode ? "grey.800" : "common.white",
+          width: {
+            xs: "100%", // mobile
+            sm: "85%", // sm et plus petit que md
+            md: "100%", // md et plus
+          },
         }}
       >
         <CardContent className="flex gap-8">
@@ -49,6 +54,11 @@ export default function TopWorstCard() {
         sx={{
           borderRadius: 2,
           bgcolor: darkMode ? "grey.800" : "common.white",
+          width: {
+            xs: "100%", // mobile
+            sm: "85%", // sm et plus petit que md
+            md: "100%", // md et plus
+          },
         }}
       >
         <CardContent className="flex gap-8">
@@ -65,6 +75,11 @@ export default function TopWorstCard() {
         sx={{
           borderRadius: 2,
           bgcolor: darkMode ? "grey.800" : "common.white",
+          width: {
+            xs: "100%", // mobile
+            sm: "85%", // sm et plus petit que md
+            md: "100%", // md et plus
+          },
         }}
       >
         <CardContent className="flex gap-8">

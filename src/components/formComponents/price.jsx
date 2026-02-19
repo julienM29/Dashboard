@@ -8,9 +8,9 @@ import {
 } from "@mui/material";
 import { useState } from "react";
 const gridStyle = {
-  gridColumn: 'span 12', // mobile full width
-  '@media (min-width:600px)': { gridColumn: 'span 6' }, // tablette
-  '@media (min-width:900px)': { gridColumn: 'span 4' },  // desktop
+  gridColumn: "span 12", // mobile full width
+  "@media (min-width:600px)": { gridColumn: "span 6" }, // tablette
+  "@media (min-width:900px)": { gridColumn: "span 4" }, // desktop
 };
 function Price({ handleChangeData, formData, darkMode }) {
   const [promotionError, setPromotionError] = useState("");
@@ -42,153 +42,132 @@ function Price({ handleChangeData, formData, darkMode }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <Typography variant="h6" fontWeight="bold">
-        Prix / Promotions
-      </Typography>
+      {/* Titre du step (optionnel, mais garde un peu d'espace visuel) */}
 
       {/* Toggle promotion */}
       <FormControlLabel
-  control={
-    <Checkbox
-      checked={hasPromotion}
-      onChange={(e) =>
-        handleChangeData({
-          target: {
-            name: "promotion",
-            value: e.target.checked ? "" : null,
-          },
-        })
-      }
-      sx={{
-        color: darkMode ? "grey.400" : "inherit", // unchecked
-        "&.Mui-checked": {
-          color: darkMode ? "grey.100" : "inherit", // checked
-        },
-      }}
-    />
-  }
-  label="Définir une promotion"
+        control={
+          <Checkbox
+            checked={hasPromotion}
+            onChange={(e) =>
+              handleChangeData({
+                target: {
+                  name: "promotion",
+                  value: e.target.checked ? "" : null,
+                },
+              })
+            }
+            sx={{
+              color: darkMode ? "grey.400" : "inherit",
+              "&.Mui-checked": { color: darkMode ? "grey.100" : "grey.700" },
+            }}
+          />
+        }
+        label="Définir une promotion"
+        sx={{ color: darkMode ? "grey.100" : "inherit" }}
+      />
+
+      <Grid container spacing={2} >
+        {/* Prix */}
+        <Grid sx={{ gridStyle }}>
+          <div className="flex flex-col gap-1">
+            <Typography
+              variant="subtitle1"
+              fontWeight="medium"
+              className={darkMode ? "text-gray-300" : "text-gray-700"}
+            >
+              Prix (€)
+            </Typography>
+            <TextField
+              type="text"
+              name="prix"
+              value={formData.prix}
+              onChange={handlePrixChange}
+              size="small"
+              fullWidth
+              slotProps={{
+                input: {
+                  className:
+                    "bg-gray-200 dark:bg-gray-600 text-gray-900 dark:text-gray-100",
+                },
+                inputLabel: { className: "dark:text-gray-300" },
+              }}
+              sx={{
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: 2,
+                  backgroundColor: darkMode ? "grey.300" : "#ffffff",
+                },
+              }}
+            />
+          </div>
+        </Grid>
+
+        {/* Promotion */}
+        <Grid sx={{ gridStyle }}>
+          <div className="flex flex-col gap-1">
+            <Typography
+              variant="subtitle1"
+              fontWeight="medium"
+              className={darkMode ? "text-gray-300" : "text-gray-700"}
+            >
+              Promotion (%)
+            </Typography>
+            <TextField
+  type="text"
+  name="promotion"
+  value={formData.promotion ?? ""}
+  onChange={handlePromotionChange}
+  size="small"
+  fullWidth
+  disabled={!hasPromotion}
+  error={Boolean(promotionError)}
+  // 🔹 Toujours mettre un helperText vide si pas d'erreur
+  helperText={promotionError || " "} 
+  slotProps={{
+    input: {
+      className:
+        "bg-gray-200 dark:bg-gray-600 text-gray-900 dark:text-gray-100",
+    },
+    inputLabel: { className: "dark:text-gray-300" },
+  }}
   sx={{
-    color: darkMode ? "grey.100" : "inherit", // texte du label
+    "& .MuiOutlinedInput-root": {
+      borderRadius: 2,
+      backgroundColor: darkMode ? "grey.300" : "#ffffff",
+
+      "&.Mui-disabled": {
+        color: darkMode ? "grey.300" : "grey.500",
+        borderColor: darkMode ? "grey.800" : "grey.400",
+        backgroundColor: darkMode ? "grey.700" : "grey.100",
+      },
+    },
+    "& .MuiFormHelperText-root": {
+      color: darkMode ? "grey.200" : "grey.600",
+      minHeight: "1em", // 🔹 réserve toujours de la place
+    },
   }}
 />
 
-
-      <Grid container spacing={2} className="items-center">
-        <Grid sx={{gridStyle}}>
-          <TextField
-            label="Prix"
-            type="text"
-            name="prix"
-            value={formData.prix}
-            onChange={handlePrixChange}
-            size="small"
-            fullWidth
-            slotProps={{
-              input: {
-                className:
-                  "bg-gray-200 dark:bg-gray-600 text-gray-900 dark:text-gray-100  ",
-              },
-              inputLabel: {
-                className: "dark:text-gray-300",
-              },
-            }}
-            sx={{
-              numberFieldStyle,
-              "& .MuiOutlinedInput-root": {
-                color: "inherit", // texte et border héritent de currentColor
-                "& fieldset": {
-                  borderColor: "currentColor",
-                },
-                "&:hover fieldset": {
-                  borderColor: "#1976d2",
-                  borderWidth: "2px",
-                },
-                "&.Mui-focused fieldset": {
-                  borderColor: "#1976d2",
-                },
-              },
-              "& .MuiInputLabel-root": {
-                color: "inherit",
-              },
-            }}
-          />
-        </Grid>
-        <Grid sx={{gridStyle}}>
-          <TextField
-            label="Promotion"
-            type="text"
-            name="promotion"
-            value={formData.promotion ?? ""}
-            onChange={handlePromotionChange}
-            size="small"
-            fullWidth
-            disabled={!hasPromotion}
-            error={Boolean(promotionError)}
-            helperText={promotionError}
-            slotProps={{
-              input: {
-                className:
-                  "bg-gray-200 dark:bg-gray-600 text-gray-900 dark:text-gray-100  ",
-              },
-              inputLabel: {
-                className: "dark:text-gray-300",
-              },
-            }}
-            sx={{
-              numberFieldStyle,
-              "& .MuiOutlinedInput-root": {
-                color: "inherit", // texte et border héritent de currentColor
-                "& fieldset": {
-                  borderColor: "currentColor",
-                },
-                "&:hover fieldset": {
-                  borderColor: "#1976d2",
-                  borderWidth: "2px",
-                },
-                "&.Mui-focused fieldset": {
-                  borderColor: "#1976d2",
-                },
-              },
-              "& .MuiInputLabel-root": {
-                color: "inherit",
-              },
-            }}
-          />
-        </Grid>
-        <Grid sx={{gridStyle}}>
-          {hasPromotion && formData.promotion && (
-            <Typography variant="caption" color="text.secondary dark:text-inherit">
-              Prix après promotion :{" "}
-              <strong>
-                {(
-                  Number(formData.prix) *
-                  (1 - Number(formData.promotion) / 100)
-                ).toFixed(2)}{" "}
-                €
-              </strong>
-            </Typography>
-          )}
+          </div>
         </Grid>
       </Grid>
-
-      {/* Affichage du prix promo */}
+      {/* Prix après promotion */}
+      <Grid sx={{ gridStyle }}>
+        <Typography variant="caption" color="text.secondary dark:text-inherit">
+          Prix après promotion :{" "}
+          <strong>
+            {formData.prix && formData.promotion
+              ? (
+                  Number(formData.prix) *
+                  (1 - Number(formData.promotion) / 100)
+                ).toFixed(2)
+              : (formData.prix ?? "0.00")}{" "}
+            €
+          </strong>
+        </Typography>
+      </Grid>
     </div>
   );
 }
-
-const numberFieldStyle = {
-  "& input[type=number]": {
-    MozAppearance: "textfield",
-  },
-  "& input::-webkit-outer-spin-button": {
-    WebkitAppearance: "none",
-    margin: 0,
-  },
-  "& input::-webkit-inner-spin-button": {
-    WebkitAppearance: "none",
-    margin: 0,
-  },
-};
 
 export default Price;

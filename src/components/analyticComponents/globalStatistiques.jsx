@@ -1,93 +1,164 @@
 // GlobalStatistiques.jsx
-import React from "react";
-import WhatshotIcon from "@mui/icons-material/Whatshot";
+import React, { useMemo } from "react";
 import GraphiqCircle from "../dashboardComponents/graphiques/graphiqCircle";
-import GraphiqBar from "../dashboardComponents/graphiques/graphiqBar";
-import GraphiqLinear from "../dashboardComponents/graphiques/graphiqLinear";
+import TrendingUpIcon from "@mui/icons-material/TrendingUp";
+import TrendingDownIcon from "@mui/icons-material/TrendingDown";
+import ConversionFunnelCard from "./layout/conversionCard";
+import AverageCartAndCLVCard from "./layout/averageCard";
+import RepartitionVentes from "./layout/repartitionVentes";
+import TopVentes from "./layout/topVente";
+import ProduitASurveiller from "./layout/produitASurveiller";
+import VenteMensuel from "./layout/venteMensuel";
+import Prevision from "./layout/alerteCard";
+import AlertCard from "./layout/alerteCard";
+
 const plantSales = [
-  { name: "Monstera Deliciosa", sold: 120 },
-  { name: "Ficus Lyrata", sold: 80 },
-  { name: "Pothos", sold: 50 },
-  { name: "Sansevieria", sold: 30 },
-  { name: "Aloe Vera", sold: 20 },
+  { name: "Monstera Deliciosa", sold: 120, views: 150 },
+  { name: "Ficus Lyrata", sold: 80, views: 110 },
+  { name: "Pothos", sold: 50, views: 80 },
+  { name: "Sansevieria", sold: 30, views: 40 },
+  { name: "Aloe Vera", sold: 20, views: 35 },
 ];
 
-const totalSold = plantSales.reduce((sum, p) => sum + p.sold, 0);
+// Mock clients data
+const clientsData = [
+  { name: "Nouveaux", sold: 120, views: 150 },
+  { name: "Récurrents", sold: 95, views: 125 },
+];
+
+// Produits à surveiller (vues > ventes)
+const lowSellingPlants = plantSales.filter((p) => p.views > p.sold);
 
 export default function GlobalStatistiques({ darkMode }) {
-  //   const top3 = [...plantSales].sort((a, b) => b.sold - a.sold).slice(0, 3);
+  const totalSold = useMemo(
+    () => plantSales.reduce((sum, p) => sum + p.sold, 0),
+    [],
+  );
+
+  const totalViews = useMemo(
+    () => plantSales.reduce((sum, p) => sum + p.views, 0),
+    [],
+  );
+
+  const conversionRate = ((totalSold / totalViews) * 100).toFixed(2);
+
+  const kpis = [
+    {
+      label: "Chiffre d'affaires",
+      value: "25 000 €",
+      variation: 12,
+    },
+    {
+      label: "Commandes",
+      value: totalSold,
+      variation: 5,
+    },
+    {
+      label: "Taux de conversion",
+      value: `${conversionRate}%`,
+      variation: -2,
+    },
+    {
+      label: "Utilisateurs",
+      value: "5 544",
+      variation: 8,
+    },
+  ];
 
   return (
-    <div className="flex flex-col gap-6   ">
-      <h1 className="text-2xl font-semibold">Statistiques globales</h1>
+    <div className="flex flex-col gap-3">
+      {/* KPIs */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {kpis.map((kpi) => (
+          <div
+            key={kpi.label}
+            className="bg-gray-200/50 dark:bg-neutral-300 border border-gray-100 dark:border-neutral-700 rounded-2xl p-5 flex flex-col gap-2"
+          >
+            <span className="text-sm text-gray-500">{kpi.label}</span>
 
-      <div className="flex flex-col lg:flex-row gap-6 p-6">
-        <div className="lg:w-2/6 flex justify-center items-center relative">
-          <GraphiqCircle data={plantSales} total={totalSold} />
-        </div>
-        {/* Left: Top 3 best-sellers */}
-        <div className="flex gap-10 w-full lg:w-4/6">
-          <div className="lg:w-1/2 flex flex-col gap-4 ">
-            <h2 className="text-xl font-medium">
-              Top 5 des variétés les plus vendues
-            </h2>
-            {plantSales.map((plant, index) => (
+            <div className="flex items-center justify-between">
+              <span className="text-2xl font-bold">{kpi.value}</span>
+
               <div
-                key={plant.name}
-                className="flex items-center justify-between p-3 bg-gray-50 rounded-lg shadow-sm hover:shadow-md transition"
+                className={`flex items-center text-sm font-medium ${
+                  kpi.variation >= 0 ? "text-green-600" : "text-red-600"
+                }`}
               >
-                <div className="flex items-center gap-2">
-                  {index === 0 && <WhatshotIcon className="text-red-500" />}
-                  <span className="font-medium">{plant.name}</span>
-                </div>
-                <span className="font-semibold">{plant.sold} ventes</span>
+                {kpi.variation >= 0 ? (
+                  <TrendingUpIcon fontSize="small" />
+                ) : (
+                  <TrendingDownIcon fontSize="small" />
+                )}
+                {Math.abs(kpi.variation)}%
               </div>
-            ))}
+            </div>
           </div>
-          <div className="lg:w-1/2 flex flex-col gap-4 ">
-            <h2 className="text-xl font-medium">
-              Top 5 des plantes les plus vendues
-            </h2>
-            {plantSales.map((plant, index) => (
-              <div
-                key={plant.name}
-                className="flex items-center justify-between p-3 bg-gray-50 rounded-lg shadow-sm hover:shadow-md transition"
-              >
-                <div className="flex items-center gap-2">
-                  {index === 0 && <WhatshotIcon className="text-red-500" />}
-                  <span className="font-medium">{plant.name}</span>
-                </div>
-                <span className="font-semibold">{plant.sold} ventes</span>
-              </div>
-            ))}
-          </div>
+        ))}
+      </div>
+
+      {/* Répartition ventes & top produits */}
+      <div className="flex flex-col lg:flex-row gap-3 ">
+        <VenteMensuel darkMode={darkMode}></VenteMensuel>
+
+        <div className="lg:w-2/6  flex flex-col gap-2">
+          <ConversionFunnelCard
+            visite={{ label: "Visites", count: 1500 }}
+            data={[
+              { label: "Ajout au panier", count: 900 },
+              { label: "Paiement initié", count: 600 },
+              { label: "Achat", count: 450 },
+            ]}
+          />
+          <AverageCartAndCLVCard
+            data={{
+              averageCart: 42,
+              cartVariation: 3,
+              clv: 120,
+              clvVariation: 5,
+            }}
+          />
         </div>
       </div>
-      <div className="flex flex-col lg:flex-row gap-6 mt-6">
-        {/* Graphique mensuel */}
-        <div className="lg:w-1/2 flex flex-col items-center gap-2 p-4  not-visited: rounded-xl  ">
-          <h2 className="text-xl font-medium">Ventes par mois</h2>
-          <p className="text-gray-500 text-sm text-center">
-            Évolution des ventes du site e-commerce mois par mois pour l'année
-            en cours.
-          </p>
-          <div className="w-full  mt-2">
-            <GraphiqBar heightValue={250} bgColor={"linear-gradient(195deg, #3f9643, #5aaf5e)"} />
-          </div>
+      {/* Top produits */}
+      <div className="flex flex-col lg:flex-row gap-3 ">
+        {/* Top ventes */}
+        <RepartitionVentes
+          plantSales={plantSales}
+          totalSold={totalSold}
+        ></RepartitionVentes>
+        <div className="w-full lg:w-1/3 bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-4 flex flex-col items-center gap-4">
+          <h2 className="text-xl font-medium justify-start w-full">
+            Clients nouveaux vs récurrents
+          </h2>
+          <GraphiqCircle data={clientsData} total={40} />
         </div>
+      </div>
+      <div className="w-full flex gap-3">
+        <div className="w-2/3 flex gap-3">
+          <TopVentes plantSales={plantSales}></TopVentes>
+          {/* Produits à surveiller */}
+          <ProduitASurveiller
+            lowSellingPlants={lowSellingPlants}
+          ></ProduitASurveiller>
+        </div>
+        <div className="w-full lg:w-1/3 bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-4 flex flex-col gap-4">
+          <h2 className="text-xl font-medium">Alertes</h2>
 
-        {/* Graphique annuel */}
-        <div className="lg:w-1/2 flex flex-col items-center gap-2 p-4   rounded-xl  ">
-          <h2 className="text-xl font-medium">Ventes annuelles</h2>
-          <p className="text-gray-500 text-sm text-center">
-            Comparaison des ventes annuelles avec l'année précédente pour
-            observer les tendances.
-          </p>
-          <div className="w-full  mt-2">
-            <GraphiqLinear heightValue={250}
-              bgColor={"linear-gradient(195deg, #3f9643, #5aaf5e)"}
-            />
-          </div>
+          <AlertCard
+            type="danger"
+            title="Produit en rupture"
+            message="Monstera Deliciosa a un stock critique"
+          />
+          <AlertCard
+            type="warning"
+            title="Commande en retard"
+            message="La commande #4532 n’a pas été expédiée"
+          />
+          <AlertCard
+            type="info"
+            title="Message client"
+            message="Un nouveau message vient d'être envoyé par un utilisateur"
+          />
         </div>
       </div>
     </div>

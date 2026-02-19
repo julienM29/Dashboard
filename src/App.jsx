@@ -12,6 +12,8 @@ import GestionCommande from "./components/pages/commande";
 import Profil from "./components/pages/profil";
 import { useDarkMode } from "./darkModeContext";
 import DashboardAnalytics from "./components/pages/pageAnalytic";
+import NotificationPage from "./components/pages/notification";
+import ScreenSizeIndicator from "./components/ScreenSize";
 function App() {
   const [selected, setSelected] = useState("Accueil");
   const { darkMode   } = useDarkMode();
@@ -34,6 +36,8 @@ function App() {
         return <GestionCommande darkMode={darkMode}/>;
       case "Statistiques":
         return <DashboardAnalytics darkMode={darkMode}/>;
+      case "Notifications":
+        return <NotificationPage darkMode={darkMode}/>;
       case "Profil":
         return <Profil />;
       default:
@@ -43,6 +47,7 @@ function App() {
 const isAuthPage = selected === "Connexion" || selected === "Inscription";
   return (
     <>
+    <ScreenSizeIndicator></ScreenSizeIndicator>
       {isAuthPage ? (
       selected === "Connexion" ? (
         <ConnexionForm setSelected={setSelected} darkMode={darkMode}/>
@@ -50,12 +55,11 @@ const isAuthPage = selected === "Connexion" || selected === "Inscription";
         <InscriptionForm setSelected={setSelected} darkMode={darkMode}/>
       )
     ) : (
-<div
-   
-  className="w-full min-h-screen pr-5.5 pl-4 "
->        <Menu selected={selected} setSelected={setSelected} />
-
-        <div className="ml-[18%] min-h-screen flex flex-col gap-6">
+<div className="w-full min-h-screen pr-5.5 pl-4 ">
+<div className="hidden md:flex">
+            <Menu selected={selected} setSelected={setSelected} /> 
+</div>
+        <div className="md:ml-[18%] min-h-screen flex flex-col gap-6">
           <ParamBar page={selected} setSelected={setSelected}/>
           {renderContent()}
         </div>

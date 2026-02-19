@@ -5,13 +5,15 @@ import PaletteIcon from "@mui/icons-material/Palette";
 
 import SettingsCard from "./layoutSettings/cardSettings";
 import ToggleItem from "./layoutSettings/toggleItem";
+import { useDarkMode } from "../../darkModeContext";
 
 function SettingsComponent() {
+      const { darkMode, setDarkMode } = useDarkMode();
+  
   const [settings, setSettings] = useState({
     twoFactor: true,
     loginAlert: false,
-    newOrderNotif: true,
-    darkMode: false,
+    newOrderNotif: true, 
   });
 
   // Toggle pour chaque setting
@@ -21,17 +23,6 @@ function SettingsComponent() {
       [key]: !prev[key],
     }));
   };
-
-  // Effet pour ajouter ou enlever la classe 'dark'
-  useEffect(() => {
-    const html = document.documentElement;
-    if (settings.darkMode) {
-      html.classList.add("dark");
-    } else {
-      html.classList.remove("dark");
-    }
-  }, [settings.darkMode]);
-
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
       {/* Sécurité */}
@@ -66,8 +57,8 @@ function SettingsComponent() {
         <ToggleItem
           label="Mode sombre"
           description="Activer le thème sombre du dashboard"
-          checked={settings.darkMode}
-          onChange={() => toggle("darkMode")} // même logique que les autres toggles
+          checked={darkMode}
+          onChange={() => setDarkMode(!darkMode)}
         />
       </SettingsCard>
     </div>

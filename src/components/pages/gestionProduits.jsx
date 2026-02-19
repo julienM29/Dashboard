@@ -133,7 +133,7 @@ const [form, setForm]=  useState({
   return (
     <>
       <DataGridComponent
-      darkMode={darkMode}
+       
         rows={rows}
         columns={productColumns}
         search={search}

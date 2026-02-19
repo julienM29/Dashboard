@@ -4,7 +4,7 @@ import { DataGrid } from "@mui/x-data-grid";
 import { Box, Switch, TextField, Typography } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
 import { getDataGridTheme } from "../../theme/dataGridTheme";
-import { ThemeDataGridDark } from "../../theme/dataGridDarkTheme";
+// import { useDarkMode } from "../../darkModeContext";
 
 function DataGridComponent({
   rows,
@@ -14,8 +14,9 @@ function DataGridComponent({
   setSearchArchived,
   searchArchived,
   labelInput,
-  darkMode,
 }) {
+    // const { darkMode   } = useDarkMode();
+  const darkMode = false;
   const frenchLocale = {
     noRowsLabel: "Aucune ligne",
     columnMenuSortAsc: "Trier par ordre croissant",
@@ -73,17 +74,11 @@ function DataGridComponent({
               }}
             />
             <Typography
+            className="text-gray-700 dark:text-gray-50"
               sx={{
                 fontSize: 14,
                 fontWeight: 500,
                 opacity: searchArchived ? 1 : 0.6,
-                color: searchArchived
-                  ? darkMode
-                    ? "#90caf9"
-                    : "#1e88e5"
-                  : darkMode
-                    ? "grey.100"
-                    : "grey.800",
                 transition: "color 0.2s ease, opacity 0.2s ease",
               }}
             >
@@ -99,7 +94,16 @@ function DataGridComponent({
             rowsPerPageOptions={[5, 10]}
             checkboxSelection
             disableRowSelectionOnClick
-            sx={{ flexGrow: 1 }}
+            sx={{ flexGrow: 1,
+              '& .MuiDataGrid-columnHeaders': {
+      backgroundColor: darkMode ? '#1e1e1e' : '#fff',
+      transition: 'background-color 0.3s ease',
+    },
+    '& .MuiDataGrid-footerContainer': {
+      backgroundColor: darkMode ? '#1e1e1e' : '#fff',
+      transition: 'background-color 0.3s ease',
+    },
+             }}
             localeText={frenchLocale}
           />
         </ThemeProvider>

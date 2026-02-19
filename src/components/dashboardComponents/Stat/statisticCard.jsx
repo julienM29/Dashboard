@@ -52,7 +52,7 @@ function StatisticsCard({
       <div className="flex justify-between relative ">
         <div
           className={`
-    absolute -top-7 w-16 h-16 rounded-xl
+    absolute -top-7 max-md:-left-2 max-md:w-12 max-md:h-12 w-16 h-16 rounded-xl
     flex justify-center items-center
     shadow-md
     ${color === "light" ? "text-black" : "text-white"}
@@ -63,8 +63,8 @@ function StatisticsCard({
         </div>
 
         <div className="w-full text-right">
-          <p className="text-secondary text-gray-400 dark:text-gray-100 text-lg">{title}</p>
-          <p className="font-extrabold text-xl text-gray-900 dark:text-gray-300">{count}</p>
+          <p className="text-secondary text-gray-400 dark:text-gray-100 max-md:text-base text-lg">{title}</p>
+          <p className="font-extrabold max-md:text-lg text-xl text-gray-700 dark:text-gray-300">{count}</p>
         </div>
       </div>
       <hr className="my-4 border-t border-gray-200 " />

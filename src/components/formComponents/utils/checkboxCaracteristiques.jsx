@@ -23,9 +23,9 @@ function CaracteristiquesCheckbox ({
             })
           }
           sx={{
-            color: darkMode ? "grey.400" : "inherit",
+            color: darkMode ? "grey.400" : "grey.600",
             "&.Mui-checked": {
-              color: darkMode ? "grey.100" : "inherit",
+              color: darkMode ? "grey.100" : "grey.600",
             },
           }}
         />

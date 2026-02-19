@@ -11,32 +11,54 @@ import FolderSharedIcon from '@mui/icons-material/FolderShared';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import GridViewIcon from '@mui/icons-material/GridView';
 import AnalyticsIcon from '@mui/icons-material/Analytics';
-function Menu({selected, setSelected}) {
+import CloseIcon from '@mui/icons-material/Close';
+
+function Menu({sidebarOpen, closeSidebar,selected, setSelected}) {
+  const handleContent = (pageName) => {
+  if (sidebarOpen && closeSidebar) {
+    closeSidebar(); // Ferme la sidebar
+    setTimeout(() => {
+      setSelected(pageName); // Met à jour la page après 200ms
+    }, 50);
+  } else {
+    setSelected(pageName); // Pas de délai
+  }
+};
 
   return (
     <>
       <div
-  className="
-    fixed w-[16%] h-[calc(100vh-32px)] flex flex-col gap-2 items-center 
+  className="z-100  flex
+    fixed w-full md:w-[16%] h-full md:h-[calc(100vh-32px)] flex-col gap-2 items-center 
     bg-[linear-gradient(195deg,#42424a,#191919)] 
     dark:bg-[linear-gradient(195deg,#e0e0e0,#f5f5f5)] 
-    rounded-xl px-4 py-1 mt-4
+    md:rounded-xl px-4 py-1 md:mt-4
   "
 >
-  <div className="w-full flex gap-2 items-center justify-center py-5">
-    <GridViewIcon
-      className="h-5 w-5 text-white dark:text-black"
-      style={{ width: '30px' }}
-    />
-    <h2 className="font-bold text-white dark:text-black">
-      Dashboard Admin
-    </h2>
-  </div>
+  <div className="w-full flex items-center justify-between py-5 px-2">
+        <div className="flex items-center gap-2">
+          <GridViewIcon
+            className="h-5 w-5 text-white dark:text-black"
+            style={{ width: '30px' }}
+          />
+          <h2 className="font-bold text-white dark:text-black">Dashboard Admin</h2>
+        </div>
+
+        {/* Icone croix visible seulement si sidebarOpen */}
+        {sidebarOpen && (
+          <CloseIcon
+            className="text-white dark:text-black cursor-pointer md:hidden"
+            onClick={closeSidebar}
+            style={{ fontSize: 28 }}
+          />
+        )}
+      </div>
 
   <div className="h-px w-full bg-linear-to-r from-transparent via-white to-transparent dark:via-black"></div>
 
   <div className="flex flex-col gap-1 items-center w-full">
     <ButtonNav
+    handleContent={handleContent}
       Icone={DashboardIcon}
       name={"Accueil"}
       isSelected={selected === "Accueil"}
@@ -44,6 +66,7 @@ function Menu({selected, setSelected}) {
       darkModeInverse
     />
     <ButtonNav
+    handleContent={handleContent}
       Icone={AddIcon}
       name={"Ajouter un produit"}
       isSelected={selected === "Ajouter un produit"}
@@ -51,6 +74,7 @@ function Menu({selected, setSelected}) {
       darkModeInverse
     />
     <ButtonNav
+    handleContent={handleContent}
       Icone={InventoryIcon}
       name={"Gestion des produits"}
       isSelected={selected === "Gestion des produits"}
@@ -58,6 +82,7 @@ function Menu({selected, setSelected}) {
       darkModeInverse
     />
     <ButtonNav
+    handleContent={handleContent}
       Icone={FolderSharedIcon}
       name={"Gestion des utilisateurs"}
       isSelected={selected === "Gestion des utilisateurs"}
@@ -65,6 +90,7 @@ function Menu({selected, setSelected}) {
       darkModeInverse
     />
     <ButtonNav
+    handleContent={handleContent}
       Icone={ShoppingCartIcon}
       name={"Commandes"}
       isSelected={selected === "Commandes"}
@@ -72,6 +98,7 @@ function Menu({selected, setSelected}) {
       darkModeInverse
     />
     <ButtonNav
+    handleContent={handleContent}
       Icone={AnalyticsIcon}
       name={"Statistiques"}
       isSelected={selected === "Statistiques"}
@@ -79,6 +106,7 @@ function Menu({selected, setSelected}) {
       darkModeInverse
     />
     <ButtonNav
+    handleContent={handleContent}
       Icone={NotificationsIcon}
       name={"Notifications"}
       isSelected={selected === "Notifications"}
@@ -86,6 +114,7 @@ function Menu({selected, setSelected}) {
       darkModeInverse
     />
     <ButtonNav
+    handleContent={handleContent}
       Icone={PersonIcon}
       name={"Profil"}
       isSelected={selected === "Profil"}
@@ -93,6 +122,7 @@ function Menu({selected, setSelected}) {
       darkModeInverse
     />
     <ButtonNav
+    handleContent={handleContent}
       Icone={LoginIcon}
       name={"Connexion"}
       isSelected={selected === "Connexion"}
@@ -100,6 +130,7 @@ function Menu({selected, setSelected}) {
       darkModeInverse
     />
     <ButtonNav
+    handleContent={handleContent}
       Icone={AssignmentAddIcon}
       name={"Inscription"}
       isSelected={selected === "Inscription"}

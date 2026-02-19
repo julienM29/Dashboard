@@ -1,6 +1,6 @@
 import { Grid, TextField, Typography } from "@mui/material";
 
-function Informations({ handleChangeData, formData }) {
+function Informations({ handleChangeData, formData, darkMode }) {
   const gridStyle = {
     gridColumn: "span 12", // mobile full width
     "@media (min-width:600px)": { gridColumn: "span 6" }, // tablette
@@ -8,7 +8,7 @@ function Informations({ handleChangeData, formData }) {
   };
   return (
     <div className="flex flex-col gap-4">
-      <Typography variant="h6" fontWeight="bold">
+      <Typography variant="h6" fontWeight="bold" sx={{color: darkMode ? "grey.300" : "grey.800"}}>
         Informations principales
       </Typography>
 
@@ -31,23 +31,11 @@ function Informations({ handleChangeData, formData }) {
               },
             }}
             sx={{
-              "& .MuiOutlinedInput-root": {
-                color: "inherit", // texte et border héritent de currentColor
-                "& fieldset": {
-                  borderColor: "currentColor",
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: 2,
+                  backgroundColor: darkMode ? "grey.300" : "#ffffff",
                 },
-                "&:hover fieldset": {
-                  borderColor: "#1976d2",
-                  borderWidth: "2px",
-                },
-                "&.Mui-focused fieldset": {
-                  borderColor: "#1976d2",
-                },
-              },
-              "& .MuiInputLabel-root": {
-                color: "inherit",
-              },
-            }}
+              }}
           />
         </Grid>
 
@@ -69,23 +57,11 @@ function Informations({ handleChangeData, formData }) {
               },
             }}
             sx={{
-              "& .MuiOutlinedInput-root": {
-                color: "inherit", // texte et border héritent de currentColor
-                "& fieldset": {
-                  borderColor: "currentColor",
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: 2,
+                  backgroundColor: darkMode ? "grey.300" : "#ffffff",
                 },
-                "&:hover fieldset": {
-                  borderColor: "#1976d2",
-                  borderWidth: "2px",
-                },
-                "&.Mui-focused fieldset": {
-                  borderColor: "#1976d2",
-                },
-              },
-              "& .MuiInputLabel-root": {
-                color: "inherit",
-              },
-            }}
+              }}
           />
         </Grid>
 
@@ -107,23 +83,11 @@ function Informations({ handleChangeData, formData }) {
               },
             }}
             sx={{
-              "& .MuiOutlinedInput-root": {
-                color: "inherit", // texte et border héritent de currentColor
-                "& fieldset": {
-                  borderColor: "currentColor",
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: 2,
+                  backgroundColor: darkMode ? "grey.300" : "#ffffff",
                 },
-                "&:hover fieldset": {
-                  borderColor: "#1976d2",
-                  borderWidth: "2px",
-                },
-                "&.Mui-focused fieldset": {
-                  borderColor: "#1976d2",
-                },
-              },
-              "& .MuiInputLabel-root": {
-                color: "inherit",
-              },
-            }}
+              }}
           />
         </Grid>
       </Grid>
