@@ -77,7 +77,7 @@ export default function GlobalStatistiques({ darkMode }) {
             <span className="text-sm text-gray-500">{kpi.label}</span>
 
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-bold">{kpi.value}</span>
+              <span className="text-lg md:text-2xl font-bold">{kpi.value}</span>
 
               <div
                 className={`flex items-center text-sm font-medium ${
@@ -127,14 +127,14 @@ export default function GlobalStatistiques({ darkMode }) {
           totalSold={totalSold}
         ></RepartitionVentes>
         <div className="w-full lg:w-1/3 bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-4 flex flex-col items-center gap-4">
-          <h2 className="text-xl font-medium justify-start w-full">
+          <h2 className="text-lg md:text-xl font-medium justify-start w-full">
             Clients nouveaux vs récurrents
           </h2>
           <GraphiqCircle data={clientsData} total={40} />
         </div>
       </div>
-      <div className="w-full flex gap-3">
-        <div className="w-2/3 flex gap-3">
+      <div className="w-full max-md:flex-col flex gap-3">
+        <div className="w-full md:w-2/3 flex gap-3">
           <TopVentes plantSales={plantSales}></TopVentes>
           {/* Produits à surveiller */}
           <ProduitASurveiller
@@ -142,7 +142,7 @@ export default function GlobalStatistiques({ darkMode }) {
           ></ProduitASurveiller>
         </div>
         <div className="w-full lg:w-1/3 bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-4 flex flex-col gap-4">
-          <h2 className="text-xl font-medium">Alertes</h2>
+          <h2 className="text-lg md:text-xl font-medium">Alertes</h2>
 
           <AlertCard
             type="danger"

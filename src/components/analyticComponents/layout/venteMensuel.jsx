@@ -34,8 +34,12 @@ export default function VenteMensuel({
     <div className="lg:w-4/6 bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-6 flex flex-col gap-6">
       {/* Header */}
       <div>
-        <h2 className="text-xl font-semibold">Ventes par mois</h2>
-        <p className="text-gray-500 text-sm">
+ 
+        <h2 className="text-lg md:text-xl font-medium  ">
+            Ventes par mois
+          </h2>
+
+        <p className="text-xs md:text-sm text-gray-500  ">
           Comparaison des performances mensuelles avec l'année précédente.
         </p>
       </div>

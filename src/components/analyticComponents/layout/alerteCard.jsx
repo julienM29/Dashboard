@@ -14,7 +14,7 @@ export default function AlertCard({ type = "info", title, message }) {
   const config = typeConfig[type] || typeConfig.info;
 
   return (
-    <div className={`w-full ${config.color} rounded-xl shadow-sm p-3 flex items-start gap-3`}>
+    <div className={`max-md:text-xs w-full ${config.color} rounded-xl shadow-sm p-3 flex items-start gap-3`}>
       <div className="mt-1">{config.icon}</div>
       <div className="flex flex-col">
         <span className="font-medium">{title}</span>

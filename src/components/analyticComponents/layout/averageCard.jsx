@@ -10,7 +10,7 @@ export default function AverageCartAndCLVCard({ data }) {
     <div className="bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-4 flex flex-col gap-4">
       <div className="flex items-center gap-2">
         <AttachMoneyIcon fontSize="large" className="text-green-600" />
-        <h2 className="text-xl font-semibold"> KPIs financiers</h2>
+        <h2 className="text-lg md:text-xl font-semibold"> KPIs financiers</h2>
  
       </div>
 
