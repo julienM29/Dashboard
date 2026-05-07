@@ -2,12 +2,12 @@ import { conversationsData } from "../../data/conversationData/conversationData"
 import ApplicationInformationComponent from "./layoutApplication/applicationInformationComponent";
 import ApplicationMessagesComponent from "./layoutApplication/applicationMessageComponent";
 import ApplicationStatistiquesComponent from "./layoutApplication/applicationStatistiquesComponent";
-function ApplicationComponent({setSelected}) {
+function ApplicationComponent({setOngletSelected}) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {/* PROFIL */}
       <ApplicationInformationComponent
-        setSelected={setSelected}
+        setSelected={setOngletSelected}
         prenom="John"
         nom="Doe"
         numero="06 02 02 02 02"
@@ -24,7 +24,7 @@ function ApplicationComponent({setSelected}) {
       ></ApplicationStatistiquesComponent>
       {/* CONVERSATIONS */}
       <ApplicationMessagesComponent
-      setSelected={setSelected}
+      setOngletSelected={setOngletSelected}
         conversationsData={conversationsData}
       ></ApplicationMessagesComponent>
     </div>

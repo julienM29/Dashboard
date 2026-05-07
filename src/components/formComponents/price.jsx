@@ -2,23 +2,19 @@ import {
   Checkbox,
   FormControlLabel,
   Grid,
-  Stack,
   TextField,
   Typography,
 } from "@mui/material";
 import { useState } from "react";
-const gridStyle = {
-  gridColumn: "span 12", // mobile full width
-  "@media (min-width:600px)": { gridColumn: "span 6" }, // tablette
-  "@media (min-width:900px)": { gridColumn: "span 4" }, // desktop
-};
+
 function Price({ handleChangeData, formData, darkMode }) {
   const [promotionError, setPromotionError] = useState("");
+
   const hasPromotion = formData.promotion !== null;
 
   const handlePrixChange = (e) => {
     const val = e.target.value;
-    // chiffres + 2 décimales max
+
     if (/^\d*\.?\d{0,2}$/.test(val)) {
       handleChangeData(e);
     }
@@ -27,7 +23,6 @@ function Price({ handleChangeData, formData, darkMode }) {
   const handlePromotionChange = (e) => {
     const val = e.target.value;
 
-    // Autorise vide, chiffres, décimales
     if (!/^\d*\.?\d{0,2}$/.test(val)) return;
 
     const numberVal = Number(val);
@@ -41,10 +36,7 @@ function Price({ handleChangeData, formData, darkMode }) {
   };
 
   return (
-    <div className="flex flex-col gap-3">
-      {/* Titre du step (optionnel, mais garde un peu d'espace visuel) */}
-
-      {/* Toggle promotion */}
+    <div className="flex flex-col gap-4">
       <FormControlLabel
         control={
           <Checkbox
@@ -59,7 +51,9 @@ function Price({ handleChangeData, formData, darkMode }) {
             }
             sx={{
               color: darkMode ? "grey.400" : "inherit",
-              "&.Mui-checked": { color: darkMode ? "grey.100" : "grey.700" },
+              "&.Mui-checked": {
+                color: darkMode ? "grey.100" : "grey.700",
+              },
             }}
           />
         }
@@ -67,9 +61,10 @@ function Price({ handleChangeData, formData, darkMode }) {
         sx={{ color: darkMode ? "grey.100" : "inherit" }}
       />
 
-      <Grid container spacing={2} >
+      <Grid container spacing={2}>
         {/* Prix */}
-        <Grid sx={{ gridStyle }}>
+
+        <Grid item xs={12} sm={6} md={4}>
           <div className="flex flex-col gap-1">
             <Typography
               variant="subtitle1"
@@ -78,6 +73,7 @@ function Price({ handleChangeData, formData, darkMode }) {
             >
               Prix (€)
             </Typography>
+
             <TextField
               type="text"
               name="prix"
@@ -103,7 +99,8 @@ function Price({ handleChangeData, formData, darkMode }) {
         </Grid>
 
         {/* Promotion */}
-        <Grid sx={{ gridStyle }}>
+
+        <Grid item xs={12} sm={6} md={4}>
           <div className="flex flex-col gap-1">
             <Typography
               variant="subtitle1"
@@ -112,59 +109,72 @@ function Price({ handleChangeData, formData, darkMode }) {
             >
               Promotion (%)
             </Typography>
+
             <TextField
-  type="text"
-  name="promotion"
-  value={formData.promotion ?? ""}
-  onChange={handlePromotionChange}
-  size="small"
-  fullWidth
-  disabled={!hasPromotion}
-  error={Boolean(promotionError)}
-  // 🔹 Toujours mettre un helperText vide si pas d'erreur
-  helperText={promotionError || " "} 
-  slotProps={{
-    input: {
-      className:
-        "bg-gray-200 dark:bg-gray-600 text-gray-900 dark:text-gray-100",
-    },
-    inputLabel: { className: "dark:text-gray-300" },
-  }}
-  sx={{
-    "& .MuiOutlinedInput-root": {
-      borderRadius: 2,
-      backgroundColor: darkMode ? "grey.300" : "#ffffff",
+              type="text"
+              name="promotion"
+              value={formData.promotion ?? ""}
+              onChange={handlePromotionChange}
+              size="small"
+              fullWidth
+              disabled={!hasPromotion}
+              error={Boolean(promotionError)}
+              helperText={promotionError || " "}
+              slotProps={{
+                input: {
+                  className:
+                    "bg-gray-200 dark:bg-gray-600 text-gray-900 dark:text-gray-100",
+                },
+                inputLabel: { className: "dark:text-gray-300" },
+              }}
+              sx={{
+                "& .MuiOutlinedInput-root": {
+                  borderRadius: 2,
+                  backgroundColor: darkMode ? "grey.300" : "#ffffff",
 
-      "&.Mui-disabled": {
-        color: darkMode ? "grey.300" : "grey.500",
-        borderColor: darkMode ? "grey.800" : "grey.400",
-        backgroundColor: darkMode ? "grey.700" : "grey.100",
-      },
-    },
-    "& .MuiFormHelperText-root": {
-      color: darkMode ? "grey.200" : "grey.600",
-      minHeight: "1em", // 🔹 réserve toujours de la place
-    },
-  }}
-/>
+                  "&.Mui-disabled": {
+                    color: darkMode ? "grey.300" : "grey.500",
+                    borderColor: darkMode ? "grey.800" : "grey.400",
+                    backgroundColor: darkMode ? "grey.700" : "grey.100",
+                  },
+                },
 
+                "& .MuiFormHelperText-root": {
+                  color: darkMode ? "grey.200" : "grey.600",
+                  minHeight: "1em",
+                },
+              }}
+            />
           </div>
         </Grid>
-      </Grid>
-      {/* Prix après promotion */}
-      <Grid sx={{ gridStyle }}>
-        <Typography variant="caption" color="text.secondary dark:text-inherit">
-          Prix après promotion :{" "}
-          <strong>
-            {formData.prix && formData.promotion
-              ? (
-                  Number(formData.prix) *
-                  (1 - Number(formData.promotion) / 100)
-                ).toFixed(2)
-              : (formData.prix ?? "0.00")}{" "}
-            €
-          </strong>
-        </Typography>
+
+        {/* Prix final */}
+
+        <Grid
+          item
+          xs={12}
+          md={4}
+          sx={{
+            display: "flex",
+            alignItems: "center",
+          }}
+        >
+          <Typography
+            variant="caption"
+            sx={{ color: darkMode ? "grey.300" : "text.secondary" }}
+          >
+            Prix du produit :{" "}
+            <strong>
+              {formData.prix && formData.promotion
+                ? (
+                    Number(formData.prix) *
+                    (1 - Number(formData.promotion) / 100)
+                  ).toFixed(2)
+                : (formData.prix ?? "0.00")}{" "}
+              €
+            </strong>
+          </Typography>
+        </Grid>
       </Grid>
     </div>
   );

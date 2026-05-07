@@ -1,14 +1,16 @@
 import {
-  Checkbox,
-  FormControlLabel,
+  FormControl,
   FormGroup,
   Grid,
+  InputLabel,
   MenuItem,
+  OutlinedInput,
+  Select,
   TextField,
   Typography,
 } from "@mui/material";
+
 import CaracteristiquesCheckbox from "./utils/checkboxCaracteristiques";
-import CaracteristiquesSelect from "./utils/selectCaracteristiques";
 import DarkSelect from "./utils/selectCaracteristiques";
 
 const mois = [
@@ -25,28 +27,42 @@ const mois = [
   "Novembre",
   "Décembre",
 ];
+
 const exposition = ["Soleil", "Mi-ombre", "Ombre"];
 const arrosage = ["Faible", "Modéré", "Régulier"];
 const emplacement = ["Pleine Terre", "Jardinière", "Pot"];
-const gridStyle = {
-  gridColumn: "span 12", // mobile full width
-  "@media (min-width:600px)": { gridColumn: "span 6" }, // tablette
-  "@media (min-width:900px)": { gridColumn: "span 4" }, // desktop
-};
+
 function Caracteristiques({ handleChangeData, formData, darkMode }) {
-  const selectWidth = 220; // tu peux ajuster ici la largeur
+
   const hasMellifere = formData.mellifere !== null;
   const hasParfum = formData.parfum !== null;
   const hasFeuillage = formData.feuillage !== null;
   const hasPersistant = formData.persistant !== null;
+
   return (
     <div className="flex flex-col gap-6">
+
       {/* Type de plante */}
+
       <div>
-        <Typography variant="h6" fontWeight="600"  sx={{color: darkMode ? "grey.300" : "grey.800"}} gutterBottom>
-          Type de plante
-        </Typography>
+        <Typography
+  fontWeight={600}
+  gutterBottom
+  sx={{
+    color: darkMode ? "grey.300" : "grey.800",
+    fontSize: {
+      xs: "1.3rem",  // mobile
+      sm: "1.4rem", // tablette
+      md: "1.5rem", // desktop
+    },
+    lineHeight: 1.3,
+  }}
+>
+  Type de plante
+</Typography>
+
         <FormGroup row>
+
           <CaracteristiquesCheckbox
             label="Persistant"
             name="persistant"
@@ -55,6 +71,7 @@ function Caracteristiques({ handleChangeData, formData, darkMode }) {
             darkMode={darkMode}
             onChange={handleChangeData}
           />
+
           <CaracteristiquesCheckbox
             label="Feuillage décoratif"
             name="feuillage"
@@ -63,6 +80,7 @@ function Caracteristiques({ handleChangeData, formData, darkMode }) {
             darkMode={darkMode}
             onChange={handleChangeData}
           />
+
           <CaracteristiquesCheckbox
             label="Plante parfumée"
             name="parfum"
@@ -71,6 +89,7 @@ function Caracteristiques({ handleChangeData, formData, darkMode }) {
             darkMode={darkMode}
             onChange={handleChangeData}
           />
+
           <CaracteristiquesCheckbox
             label="Mellifère"
             name="mellifere"
@@ -79,77 +98,100 @@ function Caracteristiques({ handleChangeData, formData, darkMode }) {
             darkMode={darkMode}
             onChange={handleChangeData}
           />
+
         </FormGroup>
       </div>
 
       {/* Conditions de culture */}
+
       <div>
-        <Typography variant="h6" fontWeight="600"  sx={{color: darkMode ? "grey.300" : "grey.800"}} gutterBottom>
-          Conditions de culture
+<Typography
+  fontWeight={600}
+  gutterBottom
+  sx={{
+    color: darkMode ? "grey.300" : "grey.800",
+    fontSize: {
+      xs: "1.3rem",  // mobile
+      sm: "1.4rem", // tablette
+      md: "1.5rem", // desktop
+    },
+    lineHeight: 1.3,
+  }}
+>          Conditions de culture
         </Typography>
+
         <Grid container spacing={2}>
-          <Grid sx={{ gridStyle }}>
-            <CaracteristiquesSelect
+          <Grid item xs={12} sm={6} md={4}>
+            <DarkSelect
               label="Exposition"
               name="exposition"
               value={formData.exposition}
               options={exposition}
-              width={selectWidth}
               darkMode={darkMode}
               onChange={handleChangeData}
             />
           </Grid>
-          <Grid sx={{ gridStyle }}>
-            <CaracteristiquesSelect
+
+          <Grid item xs={12} sm={6} md={4}>
+            <DarkSelect
               label="Arrosage"
               name="arrosage"
               value={formData.arrosage}
               options={arrosage}
-              width={selectWidth}
               darkMode={darkMode}
               onChange={handleChangeData}
             />
           </Grid>
-          <Grid sx={{ gridStyle }}>
-            <CaracteristiquesSelect
+
+          <Grid item xs={12} sm={6} md={4}>
+            <DarkSelect
               label="Emplacement"
               name="emplacement"
               value={formData.emplacement}
               options={emplacement}
-              width={selectWidth}
               darkMode={darkMode}
               onChange={handleChangeData}
             />
-          </Grid>
+            </Grid>
         </Grid>
       </div>
 
       {/* Calendriers */}
       <div>
-        <Typography variant="h6" fontWeight="600"  sx={{color: darkMode ? "grey.300" : "grey.800"}} gutterBottom>
-          Floraison / Récolte des fruits
+<Typography
+  fontWeight={600}
+  gutterBottom
+  sx={{
+    color: darkMode ? "grey.300" : "grey.800",
+    fontSize: {
+      xs: "1.3rem",  // mobile
+      sm: "1.4rem", // tablette
+      md: "1.5rem", // desktop
+    },
+    lineHeight: 1.3,
+  }}
+>          Floraison / Récolte des fruits
         </Typography>
+
         <Grid container spacing={2}>
-          <Grid sx={{ gridStyle }}>
-            <CaracteristiquesSelect
+          <Grid item xs={12} sm={6}>
+            <DarkSelect
               label="Floraison"
               name="floraison"
               value={formData.floraison}
               options={mois}
-              width={selectWidth}
               darkMode={darkMode}
               multiSelect
               onChange={handleChangeData}
             />
           </Grid>
 
-          <Grid sx={{ gridStyle }}>
+          <Grid item xs={12} sm={6}>
             <DarkSelect
               label="Mois de récolte"
               name="recolte"
               value={formData.recolte}
               options={mois}
-              width={selectWidth}
               darkMode={darkMode}
               multiSelect
               onChange={handleChangeData}
@@ -157,6 +199,7 @@ function Caracteristiques({ handleChangeData, formData, darkMode }) {
           </Grid>
         </Grid>
       </div>
+
     </div>
   );
 }

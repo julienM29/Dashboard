@@ -25,29 +25,32 @@ const DashboardAnalytics = () => {
        case "Global":
          return <GlobalAnalytics  darkMode={darkMode}/>;
          case "Specifique":
-         return <SpecifiquesAnalytics   darkMode={darkMode}/>;
+         return <SpecifiquesAnalytics darkMode={darkMode}/>;
          
      }
    };
   return (
-      <div className="w-full dark:bg-[#424242] bg-white dark:border-[#424242] border border-gray-200 rounded-2xl shadow-md p-6 flex flex-col gap-6 mb-4">
+    <div className="w-full flex flex-col gap-6 mb-4">
     {/* Menu de boutons */}
-    <div className="flex  gap-2 p-1 bg-gray-200/50 dark:bg-neutral-300/50 rounded-lg w-max">
-      {buttons.map((btn) => (
-        <div
-          key={btn.key}
-          className={`flex items-center justify-around   px-3 py-1 rounded-lg cursor-pointer text-gray-700 ${
-            selected === btn.key ? "dark:bg-neutral-200 bg-white shadow-md" : ""
-          }`}
-          onClick={() => setSelected(btn.key)}
-        >
-          <IconButton size="small" color="inherit">
-            {btn.icon}
-          </IconButton>
-          <Typography variant="body2">{btn.label}</Typography>
-        </div>
-      ))}
+    <div className="flex gap-2 w-max">
+  {buttons.map((btn) => (
+    <div
+      key={btn.key}
+      className={`flex items-center justify-around px-3 py-1 rounded-lg border cursor-pointer transition-colors duration-200
+        ${
+          selected === btn.key
+            ? "bg-gray-300 text-gray-900 border-gray-500 shadow-md dark:bg-[#424242] dark:text-white dark:border-neutral-300"
+            : "bg-transparent text-gray-700 border-gray-400 hover:bg-gray-300 hover:border-gray-500 dark:bg-transparent dark:text-gray-200 dark:border-gray-700 dark:hover:bg-neutral-500"
+        }`}
+      onClick={() => setSelected(btn.key)}
+    >
+      <IconButton size="small" color="inherit">
+        {btn.icon}
+      </IconButton>
+      <Typography variant="body2">{btn.label}</Typography>
     </div>
+  ))}
+</div>
 
     {/* Contenu sélectionné */}
     <div className="flex-1">

@@ -27,12 +27,21 @@ function CaracteristiquesCheckbox ({
             "&.Mui-checked": {
               color: darkMode ? "grey.100" : "grey.600",
             },
+            
           }}
         />
       }
       label={label}
       sx={{
         color: darkMode ? "grey.100" : "inherit",
+        // Override direct sur le Typography interne
+        "& .MuiTypography-root": {
+          fontSize: {
+            xs: "0.85rem",  // mobile
+            sm: "0.95rem",  // tablette
+            md: "1rem",     // desktop
+          },
+        },
       }}
     />
   );

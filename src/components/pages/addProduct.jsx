@@ -5,16 +5,20 @@ import Informations from "../formComponents/informations";
 import Caracteristiques from "../formComponents/caracteristiques";
 import ValiderButton from "../formComponents/valider";
 import { Stack, Stepper, Step, StepLabel, Button, Box } from "@mui/material";
+
 const steps = [
   "Informations",
   "Images",
   "Prix & promotions",
   "Caractéristiques",
 ];
+
 function AddProduct({ darkMode }) {
   const [activeStep, setActiveStep] = useState(0);
+
   const handleNext = () => setActiveStep((prev) => prev + 1);
   const handleBack = () => setActiveStep((prev) => prev - 1);
+
   const [formData, setFormData] = useState({
     nom: "",
     variete: "",
@@ -32,8 +36,10 @@ function AddProduct({ darkMode }) {
     floraison: [],
     recolte: [],
   });
+
   const handleChangeData = (e) => {
     const { name, value } = e.target;
+
     setFormData((prev) => ({
       ...prev,
       [name]: value,
@@ -42,8 +48,9 @@ function AddProduct({ darkMode }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(formData); // 🎯 données du form
+    console.log(formData);
   };
+
   const renderStepContent = () => {
     switch (activeStep) {
       case 0:
@@ -87,6 +94,7 @@ function AddProduct({ darkMode }) {
         return null;
     }
   };
+
   const canGoNext = () => {
     if (activeStep === 0) return formData.nom && formData.famille;
     if (activeStep === 2) return formData.prix;
@@ -94,39 +102,48 @@ function AddProduct({ darkMode }) {
   };
 
   return (
-    <div className="h-[calc(90vh-30px)] w-full dark:bg-[#424242] bg-white dark:border-[#424242] border border-gray-200 rounded-2xl shadow-md p-6 flex flex-col gap-6 mb-4">
+    <div className="md:h-[calc(90vh-30px)] w-full  p-4 flex flex-col gap-6 mb-4">
+      
       <Stack
-  spacing={4}
-  sx={{
-    width: "75%",
-    height: "85%", // ou 100% du parent
-    display: "flex",
-    flexDirection: "column",
-  }}
->
+        spacing={4}
+        sx={{
+          width: { xs: "100%", md: "85%" },
+          maxWidth: 1100,
+          
+          height: { xs: "100%", md: "85%" },
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+
         <Stepper
           activeStep={activeStep}
           sx={{
+            px: { xs: 0, md: 2 },
+
             "& .MuiStepLabel-label": {
-              color: darkMode ? "grey.100" : "inherit", // texte des labels
+              color: darkMode ? "grey.100" : "grey.800",
             },
+
             "& .MuiStepLabel-iconContainer .MuiStepIcon-root": {
-              color: darkMode ? "grey.500" : "grey.600", // fond du cercle (bg)
+              color: darkMode ? "grey.600" : "grey.500",
             },
+
             "& .MuiStepLabel-iconContainer .MuiStepIcon-root.Mui-active": {
-              color: darkMode ? "#3b82f6" : "#3b82f6",
+              color: "#3b82f6",
             },
           }}
         >
-          {steps.map((label) => (
+          {steps.map((label, index) => (
             <Step key={label}>
               <StepLabel
                 sx={{
-                  "& .MuiStepLabel-label.Mui-completed": {
-                    color: darkMode ? "grey.100" : "inherit",
-                  },
-                  "& .MuiStepLabel-label.Mui-active": {
-                    color: darkMode ? "grey.100" : "inherit",
+                  "& .MuiStepLabel-label": {
+                    display: {
+                      xs: activeStep === index ? "block" : "none",
+                      sm: "block",
+                    },
+                    color: darkMode ? "grey.200" : "inherit",
                   },
                 }}
               >
@@ -135,36 +152,47 @@ function AddProduct({ darkMode }) {
             </Step>
           ))}
         </Stepper>
-        <Box
-    sx={{
-      padding: 2,
-      color: darkMode ? "grey.100" : "inherit",
-      flexGrow: 1,          // <-- ici, le contenu prend toute la hauteur restante
-      overflowY: "auto",    // <-- scroll si contenu trop grand
-    }}
-  >
-    {renderStepContent()}
-  </Box>
 
+        <Box
+          sx={{
+            p: { xs: 1, md: 2 },
+            color: darkMode ?  "grey.200" : "grey.800",
+            flexGrow: 1,
+            overflowY: "auto",
+          }}
+        >
+          {renderStepContent()}
+        </Box>
 
         <Stack
-    direction="row"
-    spacing={4}
-    sx={{ mt: "auto" }} // <-- pousse ce Stack en bas
-  >
-          {/* Bouton Retour - secondaire */}
+          direction="row"
+          spacing={3}
+          sx={{
+            mt: "auto",
+            width: "100%",
+            justifyContent: {
+              xs: "space-around",
+              md: "start",
+            },
+            padding : { 
+              md:3
+            }
+          }}
+        >
+
           <Button
             disabled={activeStep === 0}
             onClick={handleBack}
             variant="outlined"
             sx={{
-              color: darkMode ? "grey.800" : "grey.100",
-              borderColor: darkMode ? "grey.600" : "grey.400",
-              backgroundColor: darkMode ? "grey.300" : "grey.600",
+              color: darkMode ? "grey.100" : "grey.800",
+              backgroundColor: darkMode ? "grey.800" : "grey.200",
+              borderColor: darkMode ? "grey.600" : "grey.500",
+
               "&:hover": {
-                borderColor: darkMode ? "grey.400" : "grey.600",
-                backgroundColor: darkMode ? "grey.300" : "grey.500",
+                backgroundColor: darkMode ? "grey.700" : "grey.300",
               },
+
               "&.Mui-disabled": {
                 color: darkMode ? "grey.700" : "grey.500",
                 borderColor: darkMode ? "grey.800" : "grey.400",
@@ -173,26 +201,30 @@ function AddProduct({ darkMode }) {
 
               fontWeight: 500,
               textTransform: "none",
-              minWidth: 100,
+              minWidth: { xs: 90, md: 110 },
             }}
           >
             Retour
           </Button>
 
-          {/* Bouton Suivant / Valider - primaire */}
           {activeStep === steps.length - 1 ? (
-            <ValiderButton handleSubmit={handleSubmit} darkMode={darkMode} />
+            <ValiderButton
+              handleSubmit={handleSubmit}
+              darkMode={darkMode}
+            />
           ) : (
             <Button
               onClick={handleNext}
               disabled={!canGoNext()}
               variant="contained"
               sx={{
-                color: darkMode ? "grey.100" : "white",
+                color: darkMode ? "grey.100" : "common.white",
                 backgroundColor: darkMode ? "primary.dark" : "primary.main",
+
                 "&:hover": {
                   backgroundColor: darkMode ? "primary.main" : "primary.dark",
                 },
+
                 "&.Mui-disabled": {
                   color: darkMode ? "grey.500" : "grey.200",
                   backgroundColor: darkMode ? "grey.700" : "grey.300",
@@ -200,13 +232,15 @@ function AddProduct({ darkMode }) {
 
                 fontWeight: 600,
                 textTransform: "none",
-                minWidth: 100,
+                minWidth: { xs: 90, md: 110 },
               }}
             >
               Suivant
             </Button>
           )}
+
         </Stack>
+
       </Stack>
     </div>
   );

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import "./App.css";
-import Menu from "./components/menu";
 import Dashboard from "./components/pages/dashboard";
 import ParamBar from "./components/paramBar";
 import AddProduct from "./components/pages/addProduct";
@@ -14,9 +13,11 @@ import { useDarkMode } from "./darkModeContext";
 import DashboardAnalytics from "./components/pages/pageAnalytic";
 import NotificationPage from "./components/pages/notification";
 import ScreenSizeIndicator from "./components/ScreenSize";
+import SideBar from "./components/menuComponents/sidebar";
 function App() {
   const [selected, setSelected] = useState("Accueil");
   const { darkMode   } = useDarkMode();
+  const [selectedOnglet, setSelectedOnglet] = useState("Home");
 
   const renderContent = () => {
     switch (selected) {
@@ -39,7 +40,7 @@ function App() {
       case "Notifications":
         return <NotificationPage darkMode={darkMode}/>;
       case "Profil":
-        return <Profil />;
+        return <Profil selectedOnglet={selectedOnglet} setSelectedOnglet={setSelectedOnglet}/>;
       default:
         return <Dashboard />;
     }
@@ -55,12 +56,12 @@ const isAuthPage = selected === "Connexion" || selected === "Inscription";
         <InscriptionForm setSelected={setSelected} darkMode={darkMode}/>
       )
     ) : (
-<div className="w-full min-h-screen pr-5.5 pl-4 ">
-<div className="hidden md:flex">
-            <Menu selected={selected} setSelected={setSelected} /> 
-</div>
+        <div className="w-full min-h-screen px-3 md:pr-5.5 md:pl-4 ">
+        <div className="hidden md:flex">
+            <SideBar selected={selected} setSelected={setSelected} /> 
+        </div>
         <div className="md:ml-[18%] min-h-screen flex flex-col gap-6">
-          <ParamBar page={selected} setSelected={setSelected}/>
+          <ParamBar selected={selected} setSelected={setSelected} selectedOnglet={selectedOnglet} setSelectedOnglet={setSelectedOnglet} />
           {renderContent()}
         </div>
       </div>

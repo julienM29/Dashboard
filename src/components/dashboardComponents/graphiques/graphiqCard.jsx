@@ -11,9 +11,12 @@ import { Line } from "react-chartjs-2";
 import { Chart as ChartJS } from "chart.js/auto";
 import ScheduleIcon from "@mui/icons-material/Schedule";
 import { useDarkMode } from "../../../darkModeContext";
+import { useMediaQuery } from "@mui/material"
 
 function GraphiqCard({ Graphiq, bgColor, titreCard, description, miseAJour }) {
   const { darkMode } = useDarkMode();
+    const isMobile = useMediaQuery("(max-width:768px)"); // <= 768px
+
   const bgColorMap = {
     light: {
       // Couleurs pour le mode clair
@@ -53,7 +56,7 @@ function GraphiqCard({ Graphiq, bgColor, titreCard, description, miseAJour }) {
             top: "-10%", // le graphique dépasse 1/4 de sa hauteur
             left: 16, // padding gauche
             right: 16, // padding droit
-            height: "200px", // hauteur fixe du graphique (ou responsive)
+            height: isMobile ? "180px" : "200px", // hauteur fixe du graphique (ou responsive)
             borderRadius: 2,
             overflow: "hidden",
           }}

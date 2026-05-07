@@ -1,37 +1,54 @@
 import { Dialog, DialogContent, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 function ModaleImage({ file, index }) {
   const [open, setOpen] = useState(false);
   const [imgSrc, setImgSrc] = useState("");
 
+  // ✅ URL créée une seule fois (évite flou/flicker/re-render inutile)
+  const previewUrl = useMemo(() => {
+    return file ? URL.createObjectURL(file) : "";
+  }, [file]);
+
+  // ✅ nettoyage mémoire
+  useEffect(() => {
+    return () => {
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
+
   // Ouvrir la modale
-  const handleOpen = (src) => {
-    setImgSrc(src);
+  const handleOpen = () => {
+    setImgSrc(previewUrl);
     setOpen(true);
   };
 
   // Fermer la modale
   const handleClose = () => {
     setOpen(false);
-    // setImgSrc("");
   };
 
   return (
-    <div>
+    <div className="w-full max-h-22.5">
+      {/* Preview */}
       <img
-        key={index}
-        src={URL.createObjectURL(file)}
-        alt="preview"
-        onClick={() => handleOpen(URL.createObjectURL(file))}
-        width={125}
-        height={125}
-        className="object-cover rounded-lg cursor-pointer border border-gray-700/40 shadow-xl"
-      />
+  src={previewUrl}
+  alt="preview"
+  onClick={handleOpen}
+  className="w-full h-full object-cover rounded-lg cursor-pointer border border-gray-700/40 shadow-xl hover:brightness-90"
+/>
 
-      {/* La modale */}
-      <Dialog open={open} onClose={handleClose} maxWidth="md" disableScrollLock>
+      {/* Modale */}
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        maxWidth="md"
+        fullWidth
+        disableScrollLock
+      >
         <IconButton
           onClick={handleClose}
           style={{
@@ -44,11 +61,11 @@ function ModaleImage({ file, index }) {
         >
           <CloseIcon />
         </IconButton>
+
         <DialogContent
-        className="cursor-pointer"
-        sx={{ p: 1 }}
+          sx={{ p: 1 }}
           style={{
-            display: "flex ",
+            display: "flex",
             justifyContent: "center",
             alignItems: "center",
             backgroundColor: "#000",
@@ -56,11 +73,12 @@ function ModaleImage({ file, index }) {
         >
           <img
             src={imgSrc}
-            alt="preview"
+            alt="preview large"
             style={{
               maxWidth: "100%",
-              maxHeight: "80vh",
+              maxHeight: "85vh",
               objectFit: "contain",
+              imageRendering: "auto",
             }}
           />
         </DialogContent>

@@ -68,19 +68,19 @@ export default function GlobalStatistiques({ darkMode }) {
   return (
     <div className="flex flex-col gap-3">
       {/* KPIs */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3">
         {kpis.map((kpi) => (
           <div
             key={kpi.label}
-            className="bg-gray-200/50 dark:bg-neutral-300 border border-gray-100 dark:border-neutral-700 rounded-2xl p-5 flex flex-col gap-2"
+            className="bg-white dark:bg-[#424242] border border-gray-200   dark:border-neutral-700 rounded-lg md:rounded-2xl p-2 md:p-5 flex flex-col md:gap-2 shadow-md"
           >
-            <span className="text-sm text-gray-500">{kpi.label}</span>
+            <span className="text-xs md:text-sm text-gray-500 dark:text-gray-300">{kpi.label}</span>
 
-            <div className="flex items-center justify-between">
-              <span className="text-lg md:text-2xl font-bold">{kpi.value}</span>
+            <div className="max-md:flex-col md:flex items-center md:justify-between">
+              <span className="text-lg md:text-2xl font-bold dark:text-white">{kpi.value}</span>
 
               <div
-                className={`flex items-center text-sm font-medium ${
+                className={`flex max-md:justify-end items-center text-sm font-medium ${
                   kpi.variation >= 0 ? "text-green-600" : "text-red-600"
                 }`}
               >
@@ -126,23 +126,20 @@ export default function GlobalStatistiques({ darkMode }) {
           plantSales={plantSales}
           totalSold={totalSold}
         ></RepartitionVentes>
-        <div className="w-full lg:w-1/3 bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-4 flex flex-col items-center gap-4">
-          <h2 className="text-lg md:text-xl font-medium justify-start w-full">
+        <div className="w-full lg:w-1/3 bg-white dark:bg-[#424242] rounded-xl shadow-md p-3 md:p-4 flex flex-col items-center gap-4">
+          <h2 className="text-lg md:text-xl font-medium justify-start w-full dark:text-white">
             Clients nouveaux vs récurrents
           </h2>
           <GraphiqCircle data={clientsData} total={40} />
         </div>
       </div>
       <div className="w-full max-md:flex-col flex gap-3">
-        <div className="w-full md:w-2/3 flex gap-3">
+        <div className="w-full md:w-2/3  flex max-md:flex-col gap-3">
           <TopVentes plantSales={plantSales}></TopVentes>
-          {/* Produits à surveiller */}
-          <ProduitASurveiller
-            lowSellingPlants={lowSellingPlants}
-          ></ProduitASurveiller>
+          <ProduitASurveiller lowSellingPlants={lowSellingPlants} ></ProduitASurveiller>
         </div>
-        <div className="w-full lg:w-1/3 bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-4 flex flex-col gap-4">
-          <h2 className="text-lg md:text-xl font-medium">Alertes</h2>
+        <div className="w-full lg:w-1/3 bg-white dark:bg-[#424242] rounded-xl shadow-md p-4 flex flex-col gap-4">
+          <h2 className="text-lg md:text-xl font-medium dark:text-white">Alertes</h2>
 
           <AlertCard
             type="danger"

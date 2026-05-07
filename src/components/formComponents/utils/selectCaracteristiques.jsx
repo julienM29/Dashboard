@@ -1,4 +1,4 @@
-import { TextField, MenuItem } from "@mui/material";
+import { FormControl, InputLabel, Select, MenuItem, OutlinedInput } from "@mui/material";
 
 const DarkSelect = ({
   label,
@@ -6,61 +6,63 @@ const DarkSelect = ({
   value = "",
   options = [],
   onChange,
-  width,
   darkMode = false,
   multiSelect = false,
 }) => {
   return (
-    <TextField
-      select
+    <FormControl
       size="small"
-      label={label}
-      name={name}
-      value={value}
-      onChange={onChange}
-      style={{ width }}
-      slotProps={{
-              input: {
-                className:
-                  "bg-gray-200 dark:bg-gray-600 text-gray-900 dark:text-gray-100  ",
-              },
-              inputLabel: {
-                className: "dark:text-gray-300",
-              },
-            }}
-            sx={{
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 2,
-                  backgroundColor: darkMode ? "grey.300" : "#ffffff",
-                },
-              }}
-      SelectProps={{
-        multiple: multiSelect,
-        MenuProps: { disableScrollLock: true },
+      sx={{
+          width: {
+            xs: "278px", // petit écran = prend toute la largeur
+            md: "300px" // desktop = 300px fixe
+          },
+          "& .MuiOutlinedInput-root": {
+          borderRadius: 2,
+          backgroundColor: darkMode ? "grey.700" : "#fff",
+          "& fieldset": {
+            borderColor: darkMode ? "grey.500" : "grey.400",
+          },
+          "&:hover fieldset": {
+            borderColor: darkMode ? "grey.400" : "grey.600",
+          },
+          "&.Mui-focused fieldset": {
+            borderColor: darkMode ? "primary.main" : "#3b82f6",
+          },
+        },
       }}
     >
-      {options.map((option) => (
-        <MenuItem
-          key={option}
-          value={option}
-          sx={{
-            // 🎯 uniquement le texte du menu
-            "&.MuiMenuItem-root": {
-    color: darkMode ? "grey.800" : "inherit",
-  },
+      <InputLabel sx={{ color: darkMode ? "grey.300" : "grey.800" }}>
+        {label}
+      </InputLabel>
 
-            "&.Mui-selected": {
-              backgroundColor: darkMode ? "rgba(0,0,0,0.08)" : "inherit",
-            },
-            "&.Mui-selected:hover": {
-              backgroundColor: darkMode ? "rgba(0,0,0,0.12)" : "inherit",
-            },
-          }}
-        >
-          {option}
-        </MenuItem>
-      ))}
-    </TextField>
+      <Select
+        name={name}
+        value={value}
+        onChange={onChange}
+        multiple={multiSelect}
+        input={<OutlinedInput label={label} />}
+        MenuProps={{ disableScrollLock: true }}
+        sx={{
+          width: "100%",
+        }}
+        renderValue={(selected) =>
+          multiSelect ? (Array.isArray(selected) ? selected.join(", ") : "") : selected
+        }
+      >
+        {options.map((option) => (
+          <MenuItem
+            key={option}
+            value={option}
+            sx={{
+              color: darkMode ? "grey.100" : "inherit",
+            }}
+          >
+            {option}
+          </MenuItem>
+        ))}
+      </Select>
+    </FormControl>
   );
 };
 

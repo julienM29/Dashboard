@@ -22,7 +22,7 @@ const SpecifiqueSelect = ({
       slotProps={{
               input: {
                 className:
-                  "bg-gray-200/50 dark:bg-neutral-300 text-gray-900 dark:text-gray-100  ",
+                  "bg-white dark:bg-[#424242] text-gray-900 dark:text-gray-100  ",
               },
               inputLabel: {
                 className: "dark:text-gray-300",
@@ -30,7 +30,7 @@ const SpecifiqueSelect = ({
             }}
             sx={{
               "& .MuiOutlinedInput-root": {
-                color: "inherit", // texte et border héritent de currentColor
+                color: darkMode ? "grey.100" : "#000",
                 "& fieldset": {
                   borderColor: "currentColor",
                 },
@@ -43,7 +43,7 @@ const SpecifiqueSelect = ({
                 },
               },
               "& .MuiInputLabel-root": {
-                color: "inherit",
+                color: darkMode ? "grey.100" : "#000",
               },
             }}
       SelectProps={{
@@ -65,6 +65,7 @@ const SpecifiqueSelect = ({
       "&.Mui-selected:hover": {
         backgroundColor: darkMode ? "rgba(0,0,0,0.12)" : "inherit",
       },
+      
     }}
   >
     {option.name}

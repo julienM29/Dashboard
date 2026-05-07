@@ -11,7 +11,7 @@ export function EditProfileModal({ open, onClose, user, onSave }) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
+    <div className="fixed inset-0 z-50 flex items-center justify-center ">
       {/* Overlay */}
       <div
         className="absolute inset-0 bg-black/40 backdrop-blur-sm"
@@ -19,7 +19,7 @@ export function EditProfileModal({ open, onClose, user, onSave }) {
       />
 
       {/* Modal */}
-      <div className="relative bg-white rounded-2xl shadow-xl w-full max-w-lg p-6 animate-scale-in">
+      <div className="relative bg-white rounded-2xl shadow-xl w-full max-md:w-11/12 max-w-lg p-6 animate-scale-in">
         {/* Header */}
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-lg font-semibold text-gray-800">

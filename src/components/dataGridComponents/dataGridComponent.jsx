@@ -4,6 +4,8 @@ import { DataGrid } from "@mui/x-data-grid";
 import { Box, Switch, TextField, Typography } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
 import { getDataGridTheme } from "../../theme/dataGridTheme";
+import { useDarkMode } from "../../darkModeContext";
+import { useMemo } from "react";
 // import { useDarkMode } from "../../darkModeContext";
 
 function DataGridComponent({
@@ -15,8 +17,6 @@ function DataGridComponent({
   searchArchived,
   labelInput,
 }) {
-    // const { darkMode   } = useDarkMode();
-  const darkMode = false;
   const frenchLocale = {
     noRowsLabel: "Aucune ligne",
     columnMenuSortAsc: "Trier par ordre croissant",
@@ -24,6 +24,11 @@ function DataGridComponent({
     columnMenuFilter: "Filtrer",
     columnMenuHideColumn: "Masquer la colonne",
   };
+  const { darkMode } = useDarkMode();
+  const theme = useMemo(
+    () => getDataGridTheme(darkMode ? "dark" : "light"),
+    [darkMode],
+  );
   return (
     <>
       <Box sx={{ height: "calc(82vh - 30px)", width: "100%" }}>
@@ -74,7 +79,7 @@ function DataGridComponent({
               }}
             />
             <Typography
-            className="text-gray-700 dark:text-gray-50"
+              className="text-gray-700 dark:text-gray-50"
               sx={{
                 fontSize: 14,
                 fontWeight: 500,
@@ -86,27 +91,16 @@ function DataGridComponent({
             </Typography>
           </Box>
         </div>
-        <ThemeProvider theme={getDataGridTheme(darkMode ? "dark" : "light")}>
-          <DataGrid
-            rows={rows}
-            columns={columns}
-            pageSize={5}
-            rowsPerPageOptions={[5, 10]}
-            checkboxSelection
-            disableRowSelectionOnClick
-            sx={{ flexGrow: 1,
-              '& .MuiDataGrid-columnHeaders': {
-      backgroundColor: darkMode ? '#1e1e1e' : '#fff',
-      transition: 'background-color 0.3s ease',
-    },
-    '& .MuiDataGrid-footerContainer': {
-      backgroundColor: darkMode ? '#1e1e1e' : '#fff',
-      transition: 'background-color 0.3s ease',
-    },
-             }}
-            localeText={frenchLocale}
-          />
-        </ThemeProvider>
+        <DataGrid
+          rows={rows}
+          columns={columns}
+          pageSize={5}
+          rowsPerPageOptions={[5, 10]}
+          checkboxSelection
+          disableRowSelectionOnClick
+          sx={{ flexGrow: 1 }}
+          localeText={frenchLocale}
+        />
       </Box>
     </>
   );

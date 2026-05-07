@@ -6,6 +6,34 @@
   white-space: normal;
 }
 /* Transition globale pour tous les éléments */
-* {
-  transition: background-color 0.4s ease, color 0.3s ease, border-color 0.3s ease;
+/* * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+} */
+
+ 
+ 
+/* DARK MODE */
+.dark .MuiDataGrid-root {
+  background-color: #424242;
+  color: #f9fafb;
+   --DataGrid-t-header-background-base: #272727;
+ }
+
+.dark .MuiDataGrid-columnHeader {
+  background-color: #424242;
+  color:  #f9fafb;
+}
+
+.dark .MuiDataGrid-footerContainer {
+  background-color: #272727;
+}
+
+.dark .MuiDataGrid-row:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}   
+.dark .MuiDataGrid-sortButton {
+  color:  #f9fafb;
+}
+.dark .MuiDataGrid-menuIconButton {
+  color: #f9fafb;
 }

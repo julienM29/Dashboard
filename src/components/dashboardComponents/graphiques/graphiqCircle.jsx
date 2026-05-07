@@ -45,8 +45,8 @@ export default function GraphiqCircle({ data, total }) {
     <div className="relative w-50 h-50 lg:w-72 lg:h-72">
       <Pie data={chartData} options={options} />
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-        <span className="max-md:text-xs text-gray-500">Total des ventes :</span>
-        <span className="text-lg md:text-xl font-bold">{total}</span>
+        <span className="max-md:text-xs text-gray-500 dark:text-gray-300">Total des ventes :</span>
+        <span className="text-lg md:text-xl font-bold dark:text-white">{total}</span>
       </div>
     </div>
   );

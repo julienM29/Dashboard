@@ -1,6 +1,7 @@
 import GraphiqBar from "../../dashboardComponents/graphiques/graphiqBar";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import TrendingDownIcon from "@mui/icons-material/TrendingDown";
+import { useMediaQuery } from "@mui/material";
 
 const bgColorMap = {
   light: {
@@ -29,17 +30,18 @@ export default function VenteMensuel({
   ).toFixed(1);
 
   const isPositive = growth >= 0;
+  const isMobile = useMediaQuery("(max-width:768px)"); // <= 768px
 
   return (
-    <div className="lg:w-4/6 bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-6 flex flex-col gap-6">
+    <div className="lg:w-4/6 bg-white dark:bg-[#424242] rounded-xl shadow-md p-3 md:p-6 flex flex-col gap-6">
       {/* Header */}
       <div>
  
-        <h2 className="text-lg md:text-xl font-medium  ">
+        <h2 className="text-lg md:text-xl font-medium dark:text-white ">
             Ventes par mois
           </h2>
 
-        <p className="text-xs md:text-sm text-gray-500  ">
+        <p className="text-xs md:text-sm text-gray-500 dark:text-gray-300 ">
           Comparaison des performances mensuelles avec l'année précédente.
         </p>
       </div>
@@ -48,7 +50,7 @@ export default function VenteMensuel({
         {/* Graphique */}
         <div className="w-full lg:w-2/3">
           <GraphiqBar
-            heightValue={260}
+            heightValue={isMobile ? 180 : 260}
             bgColor={
               darkMode
                 ? bgColorMap["dark"]["topProduct"]
@@ -60,10 +62,10 @@ export default function VenteMensuel({
         {/* Résumé business */}
         <div className="w-full lg:w-1/3 flex flex-col gap-2 justify-between">
           {/* CA Total */}
-          <div className="bg-white dark:bg-gray-50 p-3 rounded-lg">
-            <p className="text-sm text-gray-600">Chiffre d'affaires 2026</p>
+          <div className="bg-gray-100 dark:bg-gray-300 p-3 rounded-lg shadow-md">
+            <p className="text-xs md:text-sm text-gray-600">Chiffre d'affaires 2026</p>
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-bold">
+              <span className="text-xl md:text-2xl font-bold">
                 {currentYearTotal.toLocaleString()} €
               </span>
               <div
@@ -85,8 +87,8 @@ export default function VenteMensuel({
           </div>
 
           {/* Meilleur mois */}
-          <div className="bg-green-200   p-3 rounded-lg">
-            <p className="text-sm text-gray-600">🔥 Meilleur mois</p>
+          <div className="bg-green-200   p-3 rounded-lg shadow-md">
+            <p className="text-xs md:text-sm text-gray-600">🔥 Meilleur mois</p>
             <div className="flex justify-between items-center">
               <p className="font-semibold">{bestMonth.name}</p>
               <p className="text-sm font-medium">
@@ -96,8 +98,8 @@ export default function VenteMensuel({
           </div>
 
           {/* Mois le plus faible */}
-          <div className=" bg-red-200 p-3 rounded-lg">
-            <p className="text-sm text-gray-600">📉 Mois le plus faible</p>
+          <div className=" bg-red-200 p-3 rounded-lg shadow-md">
+            <p className="text-xs md:text-sm text-gray-600">📉 Mois le plus faible</p>
             <div className="flex justify-between items-center">
               <p className="font-semibold">{worstMonth.name}</p>
               <p className="text-sm font-medium">

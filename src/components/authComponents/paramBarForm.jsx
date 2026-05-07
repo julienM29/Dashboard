@@ -2,7 +2,7 @@ import React from "react";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import LoginIcon from "@mui/icons-material/Login";
 import AssignmentAddIcon from "@mui/icons-material/AssignmentAdd";
-import DarkModeToggle from "../paramBarComponents/darkModeToggle";
+import DarkModeToggle from "../menuComponents/darkModeToggle";
 
 
 function ParamBarAuthForm({setSelected, isConnexionForm}) {

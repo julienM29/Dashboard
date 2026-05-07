@@ -1,6 +1,6 @@
 // DashboardAnalytics.jsx
 import React, { useState } from "react";
-import { Card, CardContent, Typography } from "@mui/material";
+import { Card, CardContent, Typography, useMediaQuery } from "@mui/material";
 import { Line, Bar } from "react-chartjs-2";
 import SpecifiqueSelect from "./layout/specifiqueSelect";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
@@ -78,6 +78,7 @@ const SpecifiquesAnalytics = ({ darkMode }) => {
       },
     ],
   };
+  const isMobile = useMediaQuery("(max-width:768px)"); // <= 768px
 
   return (
     <div className="flex flex-col gap-3">
@@ -103,16 +104,16 @@ const SpecifiquesAnalytics = ({ darkMode }) => {
         />
       </div>
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3">
         {kpisData.map((kpi) => (
           <div
             key={kpi.label}
-            className="bg-gray-200/50 dark:bg-neutral-300 border border-gray-100 dark:border-neutral-700 rounded-2xl p-5 flex flex-col gap-2"
+            className="bg-white shadow-md dark:bg-[#424242] border border-gray-100 dark:border-neutral-700 rounded-2xl p-3 md:p-5 flex flex-col gap-1 md:gap-2"
           >
-            <span className="text-sm text-gray-500">{kpi.label}</span>
+            <span className="text-xs md:text-sm text-gray-500 dark:text-gray-300">{kpi.label}</span>
 
             <div className="flex items-center justify-between">
-              <span className="text-2xl font-bold">{kpi.value}</span>
+              <span className="text-lg md:text-2xl font-bold dark:text-white">{kpi.value}</span>
 
               <div
                 className={`flex items-center text-sm font-medium ${
@@ -133,8 +134,8 @@ const SpecifiquesAnalytics = ({ darkMode }) => {
 
       {/* Graphiques */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <div className="w-full  bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-6 flex flex-col gap-6">
-            <h2 className="text-xl font-semibold">Ventes par mois</h2>
+        <div className="w-full  bg-white dark:bg-[#424242] rounded-xl shadow-md p-3 md:p-6 flex flex-col gap-6">
+            <h2 className="text-lg md:text-xl font-semibold dark:text-white">Ventes par mois</h2>
             <div className="w-full ">
             <GraphiqLinear
               dataGraphique={salesData}
@@ -144,13 +145,13 @@ const SpecifiquesAnalytics = ({ darkMode }) => {
                   ? bgColorMap["dark"]["ventes"]
                   : bgColorMap["light"]["ventes"]
               }
-              heightValue={300}
+              heightValue={isMobile ? 200 : 300}
             />
             </div>
         </div>
 
-        <div className="w-full  bg-gray-200/50 dark:bg-neutral-300 rounded-xl shadow-sm p-6 flex flex-col gap-6">
-            <h2 className="text-xl font-semibold">Comparaison avec autres produits de la catégorie</h2>
+        <div className="w-full  bg-white dark:bg-[#424242] rounded-xl shadow-md p-3 md:p-6 flex flex-col gap-6">
+            <h2 className="text-lg md:text-xl font-semibold dark:text-white">Comparaison produits / catégorie</h2>
           <GraphiqBar
             dataGraphique={{
               labels: ["Produit A", "Produit B", "Produit C"],
@@ -168,7 +169,7 @@ const SpecifiquesAnalytics = ({ darkMode }) => {
                 ? bgColorMap["dark"]["users"]
                 : bgColorMap["light"]["users"]
             }
-            heightValue={300}
+              heightValue={isMobile ? 200 : 300}
           />
         </div>
       </div>

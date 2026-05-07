@@ -9,17 +9,17 @@ export default function RankingColumn({
     success: {
       border: "border-green-500",
       text: "text-green-600",
-      line: "bg-green-400",
+      line: "bg-green-500",
     },
     error: {
       border: "border-red-500",
       text: "text-red-600",
-      line: "bg-red-400",
+      line: "bg-red-500",
     },
     normal: {
       border: "border-gray-500",
       text: "text-gray-700",
-      line: "bg-gray-400",
+      line: "bg-gray-500",
     },
   },
   dark: {

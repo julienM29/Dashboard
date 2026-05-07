@@ -3,7 +3,7 @@ import FacebookIcon from "@mui/icons-material/Facebook";
 import XIcon from "@mui/icons-material/X";
 import InstagramIcon from "@mui/icons-material/Instagram";
 
-function ApplicationMessagesComponent({ conversationsData , setSelected }) {
+function ApplicationMessagesComponent({ conversationsData , setOngletSelected }) {
 
 
   return (
@@ -31,7 +31,7 @@ function ApplicationMessagesComponent({ conversationsData , setSelected }) {
             </p>
           </div>
 
-          <button className="text-xs text-blue-600 hover:underline font-bold cursor-pointer" onClick={()=>{setSelected("Messages")}}>
+          <button className="text-xs text-blue-600 hover:underline font-bold cursor-pointer" onClick={()=>{setOngletSelected("Messages")}}>
             Répondre
           </button>
         </div>

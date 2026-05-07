@@ -4,7 +4,6 @@ import PersonIcon from '@mui/icons-material/Person';
 import LoginIcon from '@mui/icons-material/Login';
 import LogoutIcon from '@mui/icons-material/Logout';
 import AssignmentAddIcon from '@mui/icons-material/AssignmentAdd';
-import ButtonNav from "./menuComponents/buttonNav";
 import AddIcon from '@mui/icons-material/Add';
 import InventoryIcon from '@mui/icons-material/Inventory';
 import FolderSharedIcon from '@mui/icons-material/FolderShared';
@@ -12,8 +11,9 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import GridViewIcon from '@mui/icons-material/GridView';
 import AnalyticsIcon from '@mui/icons-material/Analytics';
 import CloseIcon from '@mui/icons-material/Close';
+import ButtonNav from "./buttonNav";
 
-function Menu({sidebarOpen, closeSidebar,selected, setSelected}) {
+function SideBar({sidebarOpen, closeSidebar,selected, setSelected}) {
   const handleContent = (pageName) => {
   if (sidebarOpen && closeSidebar) {
     closeSidebar(); // Ferme la sidebar
@@ -41,7 +41,7 @@ function Menu({sidebarOpen, closeSidebar,selected, setSelected}) {
             className="h-5 w-5 text-white dark:text-black"
             style={{ width: '30px' }}
           />
-          <h2 className="font-bold text-white dark:text-black">Dashboard Admin</h2>
+          <h2 className="lg:text-sm xl:text-base font-bold text-white dark:text-black">Dashboard Admin</h2>
         </div>
 
         {/* Icone croix visible seulement si sidebarOpen */}
@@ -56,7 +56,7 @@ function Menu({sidebarOpen, closeSidebar,selected, setSelected}) {
 
   <div className="h-px w-full bg-linear-to-r from-transparent via-white to-transparent dark:via-black"></div>
 
-  <div className="flex flex-col gap-1 items-center w-full">
+  <div className="flex flex-col gap-2 items-center w-full">
     <ButtonNav
     handleContent={handleContent}
       Icone={DashboardIcon}
@@ -144,4 +144,4 @@ function Menu({sidebarOpen, closeSidebar,selected, setSelected}) {
   );
 }
 
-export default Menu;
+export default SideBar;

@@ -1,4 +1,3 @@
-import React from "react";
 import { useDarkMode } from "../../darkModeContext";
 import { Switch, Tooltip, Box } from "@mui/material";
 import LightModeIcon from "@mui/icons-material/LightMode";
@@ -26,7 +25,7 @@ function DarkModeToggle() {
         checked={darkMode}
         onChange={() => setDarkMode(!darkMode)}
         color="primary"
-        inputProps={{ "aria-label": "toggle dark mode" }}
+        title="toggle dark mode"
         sx={{
           "& .MuiSwitch-thumb": { transition: "all 0.3s" },
           "& .MuiSwitch-track": { transition: "all 0.3s" },
